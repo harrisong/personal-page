@@ -13,9 +13,10 @@ Open <http://localhost:8080>. No install or build step is required.
 ## Editing
 
 - `index.html` — introduction, selected projects, recent builds, about, and LinkedIn contact link. Project summaries are based on the linked public repositories; the StepMania project is a port of the upstream engine. The Recent Builds cards are also the static fallback, and a `<template>` provides the layout for newly discovered projects.
-- `style.css` — responsive portfolio styles and shared playground framing.
+- `style.css` — responsive portfolio styles and shared page framing.
 - `assets/` — optimized versions of the original `avatar.png`, self-hosted Manrope font and license, favicon, and social preview.
 - `js/site.js` — current copyright year and the client-side GitHub feed.
+- `js/canvas-surface.js` — high-density 2D canvas rendering, resize redraws, and logical pointer coordinates for the playground. Games use `surface.width` / `surface.height` for their coordinate system; the canvas bitmap dimensions are physical screen pixels.
 - `playground.html`, `css/playground.css`, `app.js`, and the root experiment scripts — the original interactive games, clocks, and visualizers.
 
 The primary contact button and footer link to [Cheuk Ming Ng’s LinkedIn profile](https://www.linkedin.com/in/cheuk-ming-ng-85958542/). To add a résumé, place the document in the repository and link to it from the contact section.
@@ -39,3 +40,7 @@ GitHub Pages serves the root of `master`. Push updates to `master` to publish at
 ## Browser checks
 
 Verify desktop and mobile layouts, keyboard navigation, in-page anchors, project links, and the playground selector. The homepage supports reduced-motion preferences and remains usable with JavaScript disabled. The Earth Clock experiment uses Three.js from a CDN and needs WebGL.
+
+Playground canvases redraw at the displayed size multiplied by `devicePixelRatio`, including after resizing or switching monitors. The Earth Clock sets its WebGL pixel ratio separately. Wide trie and Minesweeper boards scroll within their panels to keep text and cells legible; clock tiles use flat, high-contrast styling. When changing rendering code, check standard/Retina pixel densities, resized board hit targets, and that game state and pixel-art previews survive a resize.
+
+The Earth Clock uses a self-hosted 2048 × 1024 map derived from public-domain Natural Earth data (see `assets/earth-map-LICENSE.txt`). Its city cards use IANA time zones with daylight-saving support; a UTC solar-position approximation drives geographic day/night lighting. The globe supports pointer/touch dragging, arrow keys, city-locate buttons, and a rotation toggle. It initializes only when selected, pauses animation when hidden, and respects reduced-motion preferences. City times remain available if WebGL cannot initialize.

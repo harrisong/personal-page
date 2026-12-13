@@ -12,7 +12,8 @@ let sudokuGame = {
 
     init() {
         this.canvas = document.getElementById('sudokuCanvas');
-        this.ctx = this.canvas.getContext('2d');
+        this.surface = new CanvasSurface(this.canvas, () => this.drawGrid());
+        this.ctx = this.surface.ctx;
         this.initializeGrid();
         this.generatePuzzle();
     },
@@ -37,6 +38,7 @@ let sudokuGame = {
         this.solveSudokuGrid();
 
         // Remove some numbers to create puzzle
+        this.grid.forEach(row => row.forEach(cell => { cell.fixed = true; }));
         const cellsToRemove = 45;
         const positions = [];
         for (let i = 0; i < 9; i++) {
@@ -181,32 +183,33 @@ let sudokuGame = {
     },
 
     drawGrid() {
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.ctx.clearRect(0, 0, this.surface.width, this.surface.height);
 
         // Draw grid lines
-        this.ctx.strokeStyle = '#000';
+        this.ctx.strokeStyle = '#183b3a';
         this.ctx.lineWidth = 2;
 
         // Thick lines for 3x3 boxes
         for (let i = 0; i <= 9; i++) {
-            const lineWidth = (i % 3 === 0) ? 4 : 1;
+            const lineWidth = (i % 3 === 0) ? 2 : 1;
+            this.ctx.strokeStyle = (i % 3 === 0) ? '#183b3a' : '#d5ded3';
             this.ctx.lineWidth = lineWidth;
 
             // Vertical lines
             this.ctx.beginPath();
             this.ctx.moveTo(i * this.cellSize, 0);
-            this.ctx.lineTo(i * this.cellSize, this.canvas.height);
+            this.ctx.lineTo(i * this.cellSize, this.surface.height);
             this.ctx.stroke();
 
             // Horizontal lines
             this.ctx.beginPath();
             this.ctx.moveTo(0, i * this.cellSize);
-            this.ctx.lineTo(this.canvas.width, i * this.cellSize);
+            this.ctx.lineTo(this.surface.width, i * this.cellSize);
             this.ctx.stroke();
         }
 
         // Draw numbers
-        this.ctx.font = '24px Inter, sans-serif';
+        this.ctx.font = '600 24px Manrope, sans-serif';
         this.ctx.textAlign = 'center';
         this.ctx.textBaseline = 'middle';
 
@@ -214,7 +217,7 @@ let sudokuGame = {
             for (let col = 0; col < 9; col++) {
                 const cell = this.grid[row][col];
                 if (cell.value !== 0) {
-                    this.ctx.fillStyle = cell.fixed ? '#000' : '#42b883';
+                    this.ctx.fillStyle = cell.fixed ? '#183b3a' : '#ad4b2a';
                     this.ctx.fillText(
                         cell.value.toString(),
                         col * this.cellSize + this.cellSize / 2,

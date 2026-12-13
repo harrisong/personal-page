@@ -1,0 +1,8 @@
+earth-map.webp is an original styled rendering of Natural Earth's 1:110m land data.
+
+Natural Earth map data is in the public domain.
+Source: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson
+Terms: https://www.naturalearthdata.com/about/terms-of-use/
+
+The texture uses an equirectangular projection at 2048 x 1024 pixels, with teal
+oceans, sage land, coastline outlines, and a 30-degree latitude/longitude grid.

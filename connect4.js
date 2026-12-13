@@ -35,8 +35,11 @@ let connect4Game = {
         // Create the board grid
         for (let row = 0; row < this.rows; row++) {
             for (let col = 0; col < this.cols; col++) {
-                const cell = document.createElement('div');
+                const cell = document.createElement('button');
+                cell.type = 'button';
                 cell.className = 'connect4-cell';
+                cell.tabIndex = row === 0 ? 0 : -1;
+                cell.setAttribute('aria-label', `Drop a piece in column ${col + 1}`);
                 cell.dataset.row = row;
                 cell.dataset.col = col;
                 cell.onclick = () => this.dropPiece(col);
@@ -54,7 +57,7 @@ let connect4Game = {
                 this.board[row][col] = this.currentPlayer;
 
                 // Update the visual board
-                const cell = document.querySelector(`[data-row="${row}"][data-col="${col}"]`);
+                const cell = document.querySelector(`#connect4Board [data-row="${row}"][data-col="${col}"]`);
                 cell.classList.add(this.currentPlayer === 1 ? 'red' : 'yellow');
 
                 // Check for win

@@ -16,7 +16,8 @@ let mazeGame = {
 
     init() {
         this.canvas = document.getElementById('mazeCanvas');
-        this.ctx = this.canvas.getContext('2d');
+        this.surface = new CanvasSurface(this.canvas, () => this.drawMaze());
+        this.ctx = this.surface.ctx;
         this.generateMaze();
     },
 
@@ -598,14 +599,14 @@ let mazeGame = {
     },
 
     drawMaze() {
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.ctx.clearRect(0, 0, this.surface.width, this.surface.height);
 
         for (let y = 0; y < this.height; y++) {
             for (let x = 0; x < this.width; x++) {
                 const cell = this.maze[y][x];
 
                 // Draw walls
-                this.ctx.strokeStyle = '#000';
+                this.ctx.strokeStyle = '#183b3a';
                 this.ctx.lineWidth = 2;
 
                 if (cell.walls[0]) { // top
@@ -636,25 +637,25 @@ let mazeGame = {
                 // Draw exploration states
                 if (cell.isExploring) {
                     // Current cell being explored - bright blue
-                    this.ctx.fillStyle = '#0088ff';
+                    this.ctx.fillStyle = '#568a78';
                     this.ctx.fillRect(x * this.cellSize + 2, y * this.cellSize + 2, this.cellSize - 4, this.cellSize - 4);
                 } else if (cell.isVisited) {
                     // Visited cells - light blue
-                    this.ctx.fillStyle = '#add8e6';
+                    this.ctx.fillStyle = '#dce9df';
                     this.ctx.fillRect(x * this.cellSize + 2, y * this.cellSize + 2, this.cellSize - 4, this.cellSize - 4);
                 } else if (cell.isPath) {
                     // Final solution path - green
-                    this.ctx.fillStyle = '#42b883';
+                    this.ctx.fillStyle = '#78aa84';
                     this.ctx.fillRect(x * this.cellSize + 2, y * this.cellSize + 2, this.cellSize - 4, this.cellSize - 4);
                 }
             }
         }
 
         // Draw start and end
-        this.ctx.fillStyle = '#ff0000';
+        this.ctx.fillStyle = '#ad4b2a';
         this.ctx.fillRect(this.start.x * this.cellSize + 5, this.start.y * this.cellSize + 5, this.cellSize - 10, this.cellSize - 10);
 
-        this.ctx.fillStyle = '#00ff00';
+        this.ctx.fillStyle = '#2e7159';
         this.ctx.fillRect(this.end.x * this.cellSize + 5, this.end.y * this.cellSize + 5, this.cellSize - 10, this.cellSize - 10);
     },
 

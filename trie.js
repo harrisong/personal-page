@@ -12,7 +12,8 @@ let trieGame = {
 
     init() {
         this.canvas = document.getElementById('trieCanvas');
-        this.ctx = this.canvas.getContext('2d');
+        this.surface = new CanvasSurface(this.canvas, () => this.drawTrie(this.searchTerm));
+        this.ctx = this.surface.ctx;
         this.initializeTrie();
         this.drawTrie();
     },
@@ -93,9 +94,11 @@ let trieGame = {
     },
 
     drawTrie(highlightPrefix = '') {
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        const height = Math.max(400, 100 + Math.max(...this.words.map(word => word.length)) * 60);
+        if (this.surface.height !== height) this.surface.setSize(800, height);
+        this.ctx.clearRect(0, 0, this.surface.width, this.surface.height);
 
-        const startX = this.canvas.width / 2; // Center horizontally
+        const startX = this.surface.width / 2; // Center horizontally
         const startY = 50;
         const levelHeight = 60; // Reduced height for more levels
         const nodeRadius = 18; // Slightly smaller nodes
@@ -106,8 +109,8 @@ let trieGame = {
     drawNode(node, x, y, levelHeight, nodeRadius, currentPrefix, highlightPrefix, depth) {
         // Draw node
         const isHighlighted = highlightPrefix.startsWith(currentPrefix) && currentPrefix.length <= highlightPrefix.length;
-        this.ctx.fillStyle = isHighlighted ? '#42b883' : '#fff';
-        this.ctx.strokeStyle = '#000';
+        this.ctx.fillStyle = isHighlighted ? '#dce9df' : '#fffefa';
+        this.ctx.strokeStyle = '#183b3a';
         this.ctx.lineWidth = 2;
         this.ctx.beginPath();
         this.ctx.arc(x, y, nodeRadius, 0, Math.PI * 2);
@@ -115,8 +118,8 @@ let trieGame = {
         this.ctx.stroke();
 
         // Draw character
-        this.ctx.fillStyle = '#000';
-        this.ctx.font = '16px Inter, sans-serif';
+        this.ctx.fillStyle = '#183b3a';
+        this.ctx.font = '600 16px Manrope, sans-serif';
         this.ctx.textAlign = 'center';
         this.ctx.textBaseline = 'middle';
         const char = currentPrefix[currentPrefix.length - 1] || 'root';
@@ -124,7 +127,7 @@ let trieGame = {
 
         // Draw end of word marker
         if (node.isEndOfWord) {
-            this.ctx.fillStyle = '#ff0000';
+            this.ctx.fillStyle = '#ad4b2a';
             this.ctx.beginPath();
             this.ctx.arc(x + nodeRadius - 5, y - nodeRadius + 5, 4, 0, Math.PI * 2);
             this.ctx.fill();
@@ -141,7 +144,7 @@ let trieGame = {
             const childY = y + levelHeight;
 
             // Draw line to child
-            this.ctx.strokeStyle = isHighlighted && highlightPrefix.startsWith(currentPrefix + char) ? '#42b883' : '#000';
+            this.ctx.strokeStyle = isHighlighted && highlightPrefix.startsWith(currentPrefix + char) ? '#568a78' : '#a0afa3';
             this.ctx.lineWidth = 2;
             this.ctx.beginPath();
             this.ctx.moveTo(x, y + nodeRadius);

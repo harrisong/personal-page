@@ -14,6 +14,8 @@ function showSection(sectionId, updateHistory = true) {
     });
     document.getElementById('experiment-select').value = selected.id;
     document.title = `${selected.querySelector('h2').textContent} — Cheuk Ming Ng’s Playground`;
+    CanvasSurface.refreshAll();
+    earthClock.setActive(selected.id === 'earth');
 
     if (selected.id !== 'pong') {
         pongGame.isPlaying = false;

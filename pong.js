@@ -14,13 +14,17 @@ let pongGame = {
 
     init() {
         this.canvas = document.getElementById('pongCanvas');
-        this.ctx = this.canvas.getContext('2d');
+        this.surface = new CanvasSurface(this.canvas, () => this.draw());
+        this.ctx = this.surface.ctx;
         this.addEventListeners();
         this.reset(); // Draw initial state with paddles visible
     },
 
     addEventListeners() {
         document.addEventListener('keydown', (e) => {
+            if (!this.isPlaying || !['KeyW', 'KeyS', 'ArrowUp', 'ArrowDown'].includes(e.code)) return;
+            if (e.target instanceof Element && e.target.matches('input, select, textarea, button')) return;
+            e.preventDefault();
             this.keys[e.code] = true;
         });
         document.addEventListener('keyup', (e) => {
@@ -30,6 +34,7 @@ let pongGame = {
 
     start() {
         if (!this.isPlaying) {
+            this.canvas.focus({ preventScroll: true });
             this.isPlaying = true;
             this.gameLoop();
         }
@@ -67,7 +72,7 @@ let pongGame = {
         this.ball.y += this.ball.dy;
 
         // Ball collision with top/bottom
-        if (this.ball.y - this.ball.radius <= 0 || this.ball.y + this.ball.radius >= this.canvas.height) {
+        if (this.ball.y - this.ball.radius <= 0 || this.ball.y + this.ball.radius >= this.surface.height) {
             this.ball.dy = -this.ball.dy;
         }
 
@@ -89,7 +94,7 @@ let pongGame = {
             this.resetBall();
             this.updateScore();
         }
-        if (this.ball.x > this.canvas.width) {
+        if (this.ball.x > this.surface.width) {
             this.score1++;
             this.resetBall();
             this.updateScore();
@@ -97,30 +102,32 @@ let pongGame = {
 
         // Update paddles
         if (this.keys['KeyW'] && this.paddle1.y > 0) this.paddle1.y -= 5;
-        if (this.keys['KeyS'] && this.paddle1.y < this.canvas.height - this.paddle1.height) this.paddle1.y += 5;
+        if (this.keys['KeyS'] && this.paddle1.y < this.surface.height - this.paddle1.height) this.paddle1.y += 5;
         if (this.keys['ArrowUp'] && this.paddle2.y > 0) this.paddle2.y -= 5;
-        if (this.keys['ArrowDown'] && this.paddle2.y < this.canvas.height - this.paddle2.height) this.paddle2.y += 5;
+        if (this.keys['ArrowDown'] && this.paddle2.y < this.surface.height - this.paddle2.height) this.paddle2.y += 5;
     },
 
     draw() {
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.ctx.fillStyle = '#183b3a';
+        this.ctx.fillRect(0, 0, this.surface.width, this.surface.height);
 
         // Draw center line
         this.ctx.setLineDash([5, 15]);
         this.ctx.beginPath();
-        this.ctx.moveTo(this.canvas.width / 2, 0);
-        this.ctx.lineTo(this.canvas.width / 2, this.canvas.height);
-        this.ctx.strokeStyle = '#CD853F';
+        this.ctx.moveTo(this.surface.width / 2, 0);
+        this.ctx.lineTo(this.surface.width / 2, this.surface.height);
+        this.ctx.strokeStyle = '#789c8c';
+        this.ctx.lineWidth = 2;
         this.ctx.stroke();
         this.ctx.setLineDash([]);
 
         // Draw paddles
-        this.ctx.fillStyle = '#A0522D';
+        this.ctx.fillStyle = '#f3f3e4';
         this.ctx.fillRect(this.paddle1.x, this.paddle1.y, this.paddle1.width, this.paddle1.height);
         this.ctx.fillRect(this.paddle2.x, this.paddle2.y, this.paddle2.width, this.paddle2.height);
 
         // Draw ball
-        this.ctx.fillStyle = '#CD853F';
+        this.ctx.fillStyle = '#efb56e';
         this.ctx.beginPath();
         this.ctx.arc(this.ball.x, this.ball.y, this.ball.radius, 0, Math.PI * 2);
         this.ctx.fill();

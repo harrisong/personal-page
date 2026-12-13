@@ -26,7 +26,8 @@ let minesweeperGame = {
         this.canvas = document.getElementById('minesweeperCanvas');
         if (!this.canvas) return;
         
-        this.ctx = this.canvas.getContext('2d');
+        this.surface = new CanvasSurface(this.canvas, () => this.drawBoard());
+        this.ctx = this.surface.ctx;
         this.setupCanvas();
         this.addEventListeners();
         this.newGame();
@@ -34,8 +35,9 @@ let minesweeperGame = {
 
     setupCanvas() {
         // Set canvas size based on difficulty
-        this.canvas.width = this.cols * this.cellSize;
-        this.canvas.height = this.rows * this.cellSize;
+        // Keep cells legible; wide boards scroll inside their own viewport.
+        this.canvas.style.minWidth = `${this.cols * 24}px`;
+        this.surface.setSize(this.cols * this.cellSize, this.rows * this.cellSize);
     },
 
     addEventListeners() {
@@ -128,9 +130,7 @@ let minesweeperGame = {
     handleLeftClick(e) {
         if (this.gameOver) return;
         
-        const rect = this.canvas.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+        const { x, y } = this.surface.point(e);
         
         const col = Math.floor(x / this.cellSize);
         const row = Math.floor(y / this.cellSize);
@@ -143,9 +143,7 @@ let minesweeperGame = {
     handleRightClick(e) {
         if (this.gameOver) return;
         
-        const rect = this.canvas.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+        const { x, y } = this.surface.point(e);
         
         const col = Math.floor(x / this.cellSize);
         const row = Math.floor(y / this.cellSize);
@@ -275,7 +273,7 @@ let minesweeperGame = {
     },
 
     drawBoard() {
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.ctx.clearRect(0, 0, this.surface.width, this.surface.height);
         
         for (let row = 0; row < this.rows; row++) {
             for (let col = 0; col < this.cols; col++) {
@@ -294,7 +292,7 @@ let minesweeperGame = {
         this.ctx.fillRect(x, y, this.cellSize, this.cellSize);
         
         // Draw cell border
-        this.ctx.strokeStyle = '#ccc';
+        this.ctx.strokeStyle = '#c9d5c7';
         this.ctx.lineWidth = 1;
         this.ctx.strokeRect(x, y, this.cellSize, this.cellSize);
         
@@ -305,11 +303,11 @@ let minesweeperGame = {
     getCellColor(cell) {
         switch (cell.state) {
             case this.CELL_HIDDEN:
-                return '#f0f0f0';
+                return '#e4eadd';
             case this.CELL_REVEALED:
-                return cell.adjacentMines === 0 ? '#e0e0e0' : '#f5f5f5';
+                return cell.adjacentMines === 0 ? '#f3f5ee' : '#fffefa';
             case this.CELL_FLAGGED:
-                return '#ffcccc';
+                return '#f4dfca';
             case this.CELL_MINE:
                 return this.gameOver ? '#ff4444' : '#ffcccc';
             case this.CELL_EXPLODED:
@@ -384,22 +382,16 @@ function changeDifficulty() {
             minesweeperGame.rows = 9;
             minesweeperGame.cols = 9;
             minesweeperGame.mines = 10;
-            minesweeperGame.canvas.width = 288;
-            minesweeperGame.canvas.height = 288;
             break;
         case 'intermediate':
             minesweeperGame.rows = 16;
             minesweeperGame.cols = 16;
             minesweeperGame.mines = 40;
-            minesweeperGame.canvas.width = 512;
-            minesweeperGame.canvas.height = 512;
             break;
         case 'expert':
             minesweeperGame.rows = 16;
             minesweeperGame.cols = 30;
             minesweeperGame.mines = 99;
-            minesweeperGame.canvas.width = 960;
-            minesweeperGame.canvas.height = 512;
             break;
     }
     

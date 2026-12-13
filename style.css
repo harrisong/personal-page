@@ -190,30 +190,6 @@ h3 { margin-top: 10px; font-size: 19px; font-weight: 700; line-height: 1.4; lett
 .site-footer > div { display: flex; gap: 25px; }
 .site-footer a { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; }
 
-/* The original experiments share the portfolio's visual frame. */
-.playground-page .container { max-width: none; margin: 0; padding: 0; }
-.playground-intro { padding-block: 54px 30px; }
-.playground-intro .eyebrow { margin-bottom: 14px; color: var(--accent); }
-.playground-intro h1 { font-size: 44px; letter-spacing: -2px; }
-.playground-intro > p:not(.eyebrow) { margin-block: 15px 24px; color: var(--muted); }
-.playground-intro label { display: block; margin-top: 24px; margin-bottom: 8px; font-size: 12px; font-weight: 700; }
-.playground-page select, .playground-page input:not([type='range']) { max-width: 100%; min-height: 44px; padding: 10px 13px; border: 1px solid #8f9e91; border-radius: 5px; background: #fffefa; color: var(--ink); font-family: inherit; font-size: 14px; }
-.playground-page .section { padding: 28px; overflow-x: auto; background: #fffefa; border: 1px solid var(--line); border-radius: 8px; backdrop-filter: none; }
-.playground-page .game-container h2 { color: var(--ink); font-size: 25px; margin-bottom: 25px; }
-.playground-page .game-container button { min-height: 44px; padding: 10px 20px; border: 0; border-radius: 5px; background: var(--ink); color: white; font-family: inherit; font-size: 13px; cursor: pointer; }
-.playground-page .game-container button:disabled { background: #d1d7d0; color: #4b574e; cursor: not-allowed; }
-.playground-page canvas { max-width: 100%; height: auto; backdrop-filter: none; }
-.playground-page #earthCanvas { max-width: 100%; height: auto !important; }
-.playground-page .pixelart-controls, .playground-page .minesweeper-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-.playground-page .connect4-board { width: min(350px, 100%); height: auto; aspect-ratio: 7 / 6; }
-.playground-page .word-clock, .playground-page .qlocktwo-grid { padding: 12px 0; font-family: inherit; backdrop-filter: none; }
-.playground-page .clock-cell, .playground-page .qlocktwo-cell { width: clamp(15px, 4.7vw, 40px); height: clamp(25px, 6vw, 50px); font-size: clamp(12px, 3vw, 24px); margin: 1px; }
-.playground-page .analog-clock { padding: 0; }
-.playground-page .analog-clock canvas { width: min(300px, 100%); }
-.playground-page .game-controls p, .playground-page .minesweeper-instructions, .playground-page .pixelart-instructions { font-size: 13px; }
-.playground-page .earth-container { display: grid; justify-items: center; }
-.playground-page .location-info { display: flex; gap: 32px; flex-wrap: wrap; justify-content: center; }
-
 @media (min-width: 1500px) {
     .hero { padding-block: 90px 82px; }
 }
@@ -307,8 +283,6 @@ h3 { margin-top: 10px; font-size: 19px; font-weight: 700; line-height: 1.4; lett
     .contact-decoration { font-size: 300px; right: -30px; bottom: -80px; }
     .site-footer { flex-direction: column; align-items: flex-start; gap: 4px; padding-block: 23px; font-size: 9px; }
     .site-footer > div { gap: 22px; }
-    .playground-page .section { padding: 20px 12px; }
-    .playground-intro h1 { font-size: 38px; }
 }
 @media (max-width: 500px) {
     .project-card { display: flex; }

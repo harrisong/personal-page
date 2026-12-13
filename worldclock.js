@@ -22,12 +22,13 @@ let worldClock = {
             return;
         }
 
-        this.seattleCtx = this.seattleCanvas.getContext('2d');
-        this.hongkongCtx = this.hongkongCanvas.getContext('2d');
+        this.seattleSurface = new CanvasSurface(this.seattleCanvas, () => this.updateClocks());
+        this.hongkongSurface = new CanvasSurface(this.hongkongCanvas, () => this.updateClocks());
+        this.seattleCtx = this.seattleSurface.ctx;
+        this.hongkongCtx = this.hongkongSurface.ctx;
 
         this.addMouseListeners();
         this.updateClocks();
-        this.animate();
 
         // Update every second
         setInterval(() => this.updateClocks(), 1000);
@@ -96,8 +97,8 @@ let worldClock = {
     },
 
     updateClocks() {
-        this.drawClock(this.seattleCtx, this.seattleCanvas, this.getTimeInTimezone('seattle'));
-        this.drawClock(this.hongkongCtx, this.hongkongCanvas, this.getTimeInTimezone('hongkong'));
+        this.drawClock(this.seattleCtx, this.seattleSurface, this.getTimeInTimezone('seattle'));
+        this.drawClock(this.hongkongCtx, this.hongkongSurface, this.getTimeInTimezone('hongkong'));
         
         // Update digital time displays
         const seattleTime = this.getTimeInTimezone('seattle');
@@ -118,24 +119,24 @@ let worldClock = {
         });
     },
 
-    drawClock(ctx, canvas, time) {
-        const centerX = canvas.width / 2;
-        const centerY = canvas.height / 2;
+    drawClock(ctx, surface, time) {
+        const centerX = surface.width / 2;
+        const centerY = surface.height / 2;
         const radius = Math.min(centerX, centerY) - 20;
 
         // Clear canvas
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.clearRect(0, 0, surface.width, surface.height);
 
         // Draw clock face
         ctx.save();
         ctx.translate(centerX, centerY);
 
-        // Draw outer circle (transparent with subtle blur effect)
+        // A solid face keeps the hands and markers easy to read.
         ctx.beginPath();
         ctx.arc(0, 0, radius, 0, 2 * Math.PI);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.05)'; // Very transparent
+        ctx.fillStyle = '#fffefa';
         ctx.fill();
-        ctx.strokeStyle = '#A0522D';
+        ctx.strokeStyle = '#183b3a';
         ctx.lineWidth = 3;
         ctx.stroke();
 
@@ -230,13 +231,6 @@ let worldClock = {
         ctx.stroke();
         
         ctx.restore();
-    },
-
-    animate() {
-        // This will be called continuously for smooth second hand movement
-        requestAnimationFrame(() => {
-            this.animate();
-        });
     }
 };
 

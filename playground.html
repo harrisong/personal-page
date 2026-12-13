@@ -6,8 +6,8 @@
     <title>Playground — Cheuk Ming Ng</title>
     <meta name="description" content="A collection of interactive algorithms, games, and visual experiments by Cheuk Ming Ng.">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/playground.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/playground.css">
 </head>
 <body class="playground-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -20,21 +20,34 @@
             <p class="eyebrow">THE PLAYGROUND</p>
             <h1>Curiosity, in code.</h1>
             <p>Small experiments in algorithms, games, and visual thinking.</p>
-            <label for="experiment-select">Pick an experiment</label>
+        </div>
+        <div class="experiment-toolbar">
+            <div class="experiment-picker">
+            <label for="experiment-select">Explore</label>
             <select id="experiment-select" onchange="showSection(this.value)">
+                <optgroup label="Algorithms">
                 <option value="maze">Maze Solver</option>
                 <option value="sudoku">Sudoku Solver</option>
                 <option value="trie">Trie Search</option>
                 <option value="binary">Binary Search</option>
+                </optgroup>
+                <optgroup label="Games">
                 <option value="pong">Pong Game</option>
                 <option value="connect4">Connect 4</option>
                 <option value="minesweeper">Minesweeper</option>
+                </optgroup>
+                <optgroup label="Clocks">
                 <option value="worldclock">World Clock</option>
                 <option value="clock">Word Clock</option>
                 <option value="qlocktwo">QLOCKTWO</option>
                 <option value="earth">Earth Clock</option>
+                </optgroup>
+                <optgroup label="Creative tools">
                 <option value="pixelart">Pixel Art</option>
+                </optgroup>
             </select>
+            </div>
+            <p>12 experiments · Built to play with.</p>
             <noscript><p>These interactive experiments need JavaScript. <a href="./">Return to the portfolio</a>.</p></noscript>
         </div>
 
@@ -44,12 +57,13 @@
         <div id="pong" class="section">
             <div class="game-container">
                 <h2>Pong Game</h2>
-                <canvas id="pongCanvas" width="800" height="400"></canvas>
+                <p class="game-description">A classic two-player rally. Keep the ball in play and make the next point yours.</p>
+                <canvas id="pongCanvas" width="800" height="400" tabindex="0" aria-label="Pong game board. Player one uses W and S; player two uses Up and Down arrows."></canvas>
                 <div class="game-controls">
                     <button onclick="startPong()">Start Game</button>
-                    <button onclick="resetPong()">Reset</button>
-                    <p id="pongScore">Score: Player 1: 0 - Player 2: 0</p>
-                    <p>Player 1: W/S keys | Player 2: Arrow Up/Down</p>
+                    <button class="secondary" onclick="resetPong()">Reset</button>
+                    <p id="pongScore" role="status">Score: Player 1: 0 - Player 2: 0</p>
+                    <p>Player 1: <kbd>W</kbd> / <kbd>S</kbd> · Player 2: <kbd>↑</kbd> / <kbd>↓</kbd></p>
                 </div>
             </div>
         </div>
@@ -57,6 +71,7 @@
         <div id="maze" class="section">
             <div class="game-container">
                 <h2>Maze Solver</h2>
+                <p class="game-description">One maze, different ways through. Pick an algorithm and watch it find a path.</p>
                 <div class="algorithm-selector">
                     <label for="algorithmSelect">Algorithm:</label>
                     <select id="algorithmSelect">
@@ -68,12 +83,12 @@
                         <option value="astar">A* (A-Star)</option>
                     </select>
                 </div>
-                <canvas id="mazeCanvas" width="400" height="400"></canvas>
+                <canvas id="mazeCanvas" width="400" height="400" role="img" aria-label="Maze with an orange start and a green destination"></canvas>
                 <div class="game-controls">
                     <button onclick="generateMaze()">Generate Maze</button>
                     <button onclick="solveMaze()" id="solveBtn" disabled>Solve Maze</button>
-                    <button onclick="resetMaze()">Reset</button>
-                    <p id="mazeStatus"></p>
+                    <button class="secondary" onclick="resetMaze()">Reset</button>
+                    <p id="mazeStatus" role="status"></p>
                 </div>
             </div>
         </div>
@@ -81,12 +96,13 @@
         <div id="sudoku" class="section">
             <div class="game-container">
                 <h2>Sudoku Solver</h2>
-                <canvas id="sudokuCanvas" width="450" height="450"></canvas>
+                <p class="game-description">Watch backtracking fill in the blanks. Original clues stay teal; solved numbers appear in orange.</p>
+                <canvas id="sudokuCanvas" width="450" height="450" role="img" aria-label="Nine-by-nine Sudoku puzzle"></canvas>
                 <div class="game-controls">
                     <button onclick="generateSudoku()">Generate Puzzle</button>
                     <button onclick="solveSudoku()" id="solveSudokuBtn" disabled>Solve Sudoku</button>
-                    <button onclick="resetSudoku()">Reset</button>
-                    <p id="sudokuStatus"></p>
+                    <button class="secondary" onclick="resetSudoku()">Reset</button>
+                    <p id="sudokuStatus" role="status"></p>
                 </div>
             </div>
         </div>
@@ -94,14 +110,17 @@
         <div id="trie" class="section">
             <div class="game-container">
                 <h2>Trie Search</h2>
+                <p class="game-description">Follow a prefix through the tree. Add your own words, then scroll to explore every branch.</p>
                 <div class="trie-input">
                     <input type="text" id="searchInput" aria-label="Search words" placeholder="Type to search..." oninput="searchTrie()">
                     <button onclick="addWord()">Add Word</button>
                     <input type="text" id="newWordInput" aria-label="Word to add" placeholder="Enter word to add">
                 </div>
-                <canvas id="trieCanvas" width="800" height="400"></canvas>
+                <div class="canvas-viewport" tabindex="0" role="region" aria-label="Scrollable trie visualization">
+                    <canvas id="trieCanvas" width="800" height="400" role="img" aria-label="Trie nodes and highlighted prefix paths"></canvas>
+                </div>
                 <div class="search-results">
-                    <p id="searchResults"></p>
+                    <p id="searchResults" role="status"></p>
                 </div>
             </div>
         </div>
@@ -109,6 +128,7 @@
         <div id="binary" class="section">
             <div class="game-container">
                 <h2>Binary Search Game</h2>
+                <p class="game-description">Find the hidden number. Each guess helps you narrow the range.</p>
                 <div class="binary-visualization">
                     <div class="search-range">
                         <div class="range-bar">
@@ -127,7 +147,7 @@
                 <div class="game-controls">
                     <input type="number" id="guessInput" aria-label="Your guess" placeholder="Enter your guess" min="1" max="100">
                     <button onclick="makeGuess()">Make Guess</button>
-                    <button onclick="startNewGame()">New Game</button>
+                    <button class="secondary" onclick="startNewGame()">New Game</button>
                 </div>
             </div>
         </div>
@@ -135,12 +155,13 @@
         <div id="connect4" class="section">
             <div class="game-container">
                 <h2>Connect 4</h2>
+                <p class="game-description">Take turns dropping a piece. Connect four horizontally, vertically, or diagonally.</p>
                 <div class="connect4-board" id="connect4Board">
                     <!-- Board will be generated by JavaScript -->
                 </div>
                 <div class="game-controls">
                     <button onclick="connect4Game.resetGame()">New Game</button>
-                    <p id="connect4Status">Player 1's turn (Red)</p>
+                    <p id="connect4Status" role="status">Player 1's turn (Red)</p>
                 </div>
             </div>
         </div>
@@ -148,6 +169,7 @@
         <div id="minesweeper" class="section">
             <div class="game-container">
                 <h2>Minesweeper</h2>
+                <p class="game-description">A little logic, one square at a time. Wide boards scroll so every cell stays easy to read.</p>
                 <div class="minesweeper-controls">
                     <button onclick="newMinesweeperGame()">New Game</button>
                     <select id="difficultySelect" aria-label="Minesweeper difficulty" onchange="changeDifficulty()">
@@ -156,15 +178,17 @@
                         <option value="expert">Expert (16x30, 99 mines)</option>
                     </select>
                     <p>Mines Left: <span id="minesLeft">0</span></p>
-                    <p id="gameStatus">Click to start playing!</p>
+                    <p id="gameStatus" role="status">Click to start playing!</p>
                 </div>
-                <canvas id="minesweeperCanvas" width="288" height="288"></canvas>
+                <div class="canvas-viewport" tabindex="0" role="region" aria-label="Scrollable Minesweeper board">
+                    <canvas id="minesweeperCanvas" width="288" height="288" aria-label="Minesweeper. Click to reveal a cell, right-click to place a flag."></canvas>
+                </div>
                 <div class="minesweeper-instructions">
                     <p><strong>How to Play:</strong></p>
                     <p>• Left-click to reveal cells</p>
                     <p>• Right-click to flag/unflag mines</p>
                     <p>• Numbers show adjacent mines</p>
-                    <p>• Flag all mines to win!</p>
+                    <p>• Reveal every safe cell to win</p>
                 </div>
             </div>
         </div>
@@ -172,6 +196,7 @@
         <div id="worldclock" class="section">
             <div class="game-container">
                 <h2>World Clock</h2>
+                <p class="game-description">Seattle and Hong Kong, side by side. Drag a clock to explore time, then release to return to now.</p>
                 <div class="world-clock-container">
                     <div class="analog-clock" id="seattleClock">
                         <canvas id="seattleCanvas" width="300" height="300"></canvas>
@@ -190,6 +215,7 @@
         <div id="clock" class="section">
             <div class="game-container">
                 <h2>Word Clock</h2>
+                <p class="game-description">The time, spelled out. Follow the highlighted letters through a changing field of characters.</p>
                 <div class="word-clock" id="wordClock">
                     <!-- Clock grid will be generated by JavaScript -->
                 </div>
@@ -202,6 +228,7 @@
         <div id="qlocktwo" class="section">
             <div class="game-container">
                 <h2>QLOCKTWO</h2>
+                <p class="game-description">A typographic take on time, with words illuminated in five-minute steps.</p>
                 <div class="qlocktwo-grid" id="qlocktwoGrid">
                     <!-- Grid will be generated by JavaScript -->
                 </div>
@@ -214,18 +241,39 @@
         <div id="earth" class="section">
             <div class="game-container">
                 <h2>Earth Clock</h2>
-                <div class="earth-container">
-                    <canvas id="earthCanvas" width="600" height="600"></canvas>
-                    <div class="location-info">
-                        <div class="location" id="seattleInfo">
-                            <h3>Seattle</h3>
-                            <p id="seattleTime">Loading...</p>
+                <p class="game-description">Two cities. One moment. Explore the planet as daylight moves around it.</p>
+                <div class="earth-dashboard">
+                    <div class="earth-dashboard-header">
+                        <p class="eyebrow"><span aria-hidden="true"></span> A SHARED PLANET</p>
+                        <p id="earthUTC">Universal time</p>
+                    </div>
+                    <div class="earth-layout">
+                        <div class="earth-view">
+                            <canvas id="earthCanvas" width="600" height="600" tabindex="0" aria-label="Interactive Earth globe. Drag or use the arrow keys to rotate."></canvas>
+                            <span id="seattleLabel" class="earth-marker-label" aria-hidden="true" hidden>Seattle</span>
+                            <span id="hongkongLabel" class="earth-marker-label" aria-hidden="true" hidden>Hong Kong</span>
+                            <p id="earthFallback" class="earth-fallback" hidden>The 3D view isn’t available in this browser. The city clocks are still live.</p>
+                            <div class="earth-view-controls">
+                                <p>Drag to explore <span aria-hidden="true">↔</span></p>
+                                <button id="earthSpin" type="button" aria-pressed="true">Auto-rotate on</button>
+                            </div>
                         </div>
-                        <div class="location" id="hongkongInfo">
-                            <h3>Hong Kong</h3>
-                            <p id="hongkongTime">Loading...</p>
+                        <div class="earth-cities">
+                            <article class="earth-city" id="seattleInfo">
+                                <div class="earth-city-heading"><h3><span class="city-dot seattle-dot" aria-hidden="true"></span>Seattle</h3><span id="seattleZone" class="city-zone">Pacific time</span></div>
+                                <time id="seattleTime" class="city-time">--:--:--</time>
+                                <div class="earth-city-details"><p id="seattleDate"></p><span id="seattleDaylight" class="city-daylight"></span></div>
+                                <button type="button" class="earth-locate" data-earth-city="seattle">Locate Seattle <span aria-hidden="true">↗</span></button>
+                            </article>
+                            <article class="earth-city" id="hongkongInfo">
+                                <div class="earth-city-heading"><h3><span class="city-dot hongkong-dot" aria-hidden="true"></span>Hong Kong</h3><span id="hongkongZone" class="city-zone">Hong Kong time</span></div>
+                                <time id="hongkongTime" class="city-time">--:--:--</time>
+                                <div class="earth-city-details"><p id="hongkongDate"></p><span id="hongkongDaylight" class="city-daylight"></span></div>
+                                <button type="button" class="earth-locate" data-earth-city="hongkong">Locate Hong Kong <span aria-hidden="true">↗</span></button>
+                            </article>
                         </div>
                     </div>
+                    <div class="earth-dashboard-footer"><p>Local times follow daylight saving time.</p><a id="earthMapCredit" href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Map: Natural Earth <span aria-hidden="true">↗</span></a></div>
                 </div>
             </div>
         </div>
@@ -233,9 +281,10 @@
         <div id="pixelart" class="section">
             <div class="game-container">
                 <h2>Pixel Art</h2>
+                <p class="game-description">Turn an image into a grid of color. Adjust the block size to find a new perspective.</p>
                 <div class="pixelart-controls">
                     <input type="file" id="imageUpload" aria-label="Upload an image" accept="image/*">
-                    <button id="loadRandomBtn">Load Random Image</button>
+                    <button id="loadRandomBtn" class="secondary">Load Random Image</button>
                     <label for="pixelSizeSlider">Pixel Size: <span id="pixelSizeValue">10</span></label>
                     <input type="range" id="pixelSizeSlider" min="2" max="50" value="10">
                     <button id="pixelateBtn">Pixelate Image</button>
@@ -254,6 +303,7 @@
     <footer class="site-footer shell"><p>Cheuk Ming Ng <span aria-hidden="true">/</span> A little room for experimentation.</p><a href="./">Back to portfolio <span aria-hidden="true">↑</span></a></footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/canvas-surface.js"></script>
     <script src="pong.js"></script>
     <script src="maze.js"></script>
     <script src="sudoku.js"></script>

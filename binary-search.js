@@ -108,21 +108,21 @@ let binaryGame = {
             guessMarker.textContent = lastGuess;
 
             if (isCorrect) {
-                guessMarker.style.background = '#42b883';
-                guessMarker.style.borderColor = '#42b883';
+                guessMarker.style.background = '#2e7159';
+                guessMarker.style.borderColor = '#2e7159';
             } else if (lastGuess < this.targetNumber) {
-                guessMarker.style.background = '#ffa726';
-                guessMarker.style.borderColor = '#ffa726';
+                guessMarker.style.background = '#975315';
+                guessMarker.style.borderColor = '#975315';
             } else {
-                guessMarker.style.background = '#ef5350';
-                guessMarker.style.borderColor = '#ef5350';
+                guessMarker.style.background = '#ad4b2a';
+                guessMarker.style.borderColor = '#ad4b2a';
             }
         } else {
             // Reset guess marker for new game
             guessMarker.style.left = '50%';
             guessMarker.textContent = '50';
-            guessMarker.style.background = '#ff6b6b';
-            guessMarker.style.borderColor = '#ff6b6b';
+            guessMarker.style.background = '#ad4b2a';
+            guessMarker.style.borderColor = '#ad4b2a';
         }
     }
 };
