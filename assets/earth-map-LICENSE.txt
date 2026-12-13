@@ -1,8 +1,16 @@
-earth-map.webp is an original styled rendering of Natural Earth's 1:110m land data.
+Earth Clock geography assets are derived from public-domain Natural Earth data.
 
 Natural Earth map data is in the public domain.
-Source: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson
 Terms: https://www.naturalearthdata.com/about/terms-of-use/
 
-The texture uses an equirectangular projection at 2048 x 1024 pixels, with teal
-oceans, sage land, coastline outlines, and a 30-degree latitude/longitude grid.
+earth-land-mask.webp and earth-coastlines.json:
+Source: https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_50m_land.geojson
+Source SHA-256: e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b
+The mask uses an equirectangular projection at 4096 x 2048, rendered at 2x size
+and downsampled once for antialiased edges, then encoded losslessly. Coastlines
+use geographic coordinates rounded to 0.001 degrees after simplification with
+a 0.02-degree tolerance. Artificial projection seams are excluded from lines.
+Regenerate with scripts/build-earth-assets.py (requires Python and Pillow).
+
+earth-map.webp is the previous 2048 x 1024 styled map, derived from 1:110m land:
+https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson

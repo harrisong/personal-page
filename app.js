@@ -116,6 +116,8 @@ document.addEventListener('DOMContentLoaded', () => {
     lightsoutGame.init();
     nonogramGame.init();
     extraGames.init();
+    tabletopGames.init();
+    systemsGame.init();
     document.getElementById('experiment-count').textContent = document.getElementById('experiment-select').options.length;
 
     // A direct link opens its experiment; unknown fragments use the maze.

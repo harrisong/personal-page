@@ -8,6 +8,8 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="css/playground.css">
+    <link rel="stylesheet" href="css/tabletop.css">
+    <link rel="stylesheet" href="css/systems.css">
 </head>
 <body class="playground-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -25,6 +27,9 @@
             <div class="experiment-picker">
             <label for="experiment-select">Explore</label>
             <select id="experiment-select" onchange="showSection(this.value)">
+                <optgroup label="Engineering showcase">
+                <option value="systems">Keep It Running</option>
+                </optgroup>
                 <optgroup label="Algorithms">
                 <option value="maze">Maze Solver</option>
                 <option value="sudoku">Sudoku Solver</option>
@@ -36,6 +41,10 @@
                 <option value="pong">Pong Game</option>
                 <option value="connect4">Connect 4</option>
                 <option value="minesweeper">Minesweeper</option>
+                </optgroup>
+                <optgroup label="Board games">
+                <option value="shobu">Shobu</option>
+                <option value="catan">Catan · Compact</option>
                 </optgroup>
                 <optgroup label="Puzzles">
                 <option value="merge">2048</option>
@@ -54,12 +63,72 @@
                 </optgroup>
             </select>
             </div>
-            <p><span id="experiment-count">17</span> experiments · Built to play with.</p>
+            <p><span id="experiment-count">20</span> experiments · Built to play with.</p>
             <noscript><p>These interactive experiments need JavaScript. <a href="./">Return to the portfolio</a>.</p></noscript>
         </div>
 
     <!-- Main Container -->
     <div class="container">
+
+        <div id="systems" class="section">
+            <div class="game-container systems-game">
+                <p class="eyebrow systems-eyebrow">A PLAYABLE SYSTEMS-DESIGN CHALLENGE</p>
+                <h2>Keep It Running</h2>
+                <p class="game-description">Your service just launched. Now everyone wants in. Keep requests fast through ten traffic waves, a slow database, and a failed worker—on a finite infrastructure budget.</p>
+                <div class="systems-mission"><span><strong>THE SLO</strong> 95% of requests within 500 ms</span><span><strong>THE BUDGET</strong> 320 credits for 10 waves</span></div>
+                <div class="systems-console">
+                    <div class="systems-console-header"><p><span aria-hidden="true">●</span> LAUNCH CONTROL</p><span id="systemsSeedLabel">SEED 2026 · REPRODUCIBLE</span></div>
+                    <dl class="systems-scoreboard">
+                        <div><dt>Launch progress</dt><dd id="systemsProgress">0 / 10</dd></div>
+                        <div><dt>On-time requests · total</dt><dd id="systemsReliability">—</dd></div>
+                        <div><dt>Budget remaining</dt><dd id="systemsBudget">320</dd></div>
+                    </dl>
+                    <div class="systems-workspace">
+                        <div class="systems-observability">
+                            <div class="systems-brief"><p id="systemsWaveLabel" class="eyebrow">WAVE 01 / 10</p><h3 id="systemsWaveTitle">A quiet launch</h3><p id="systemsBrief"></p><p id="systemsForecast" class="systems-forecast"></p></div>
+                            <div class="systems-topology-heading"><h4>Planned topology</h4><span>for the next wave</span></div>
+                            <div class="systems-topology" aria-label="Planned service topology">
+                                <div class="systems-node"><span class="systems-node-icon" aria-hidden="true">↗</span><strong>Ingress</strong><span id="systemsIngressDetail">14 req/s</span></div>
+                                <div class="systems-node" id="systemsCacheNode"><span class="systems-node-icon" aria-hidden="true">▤</span><strong>Read cache</strong><span id="systemsCacheDetail">Bypassed</span></div>
+                                <div class="systems-node"><span class="systems-node-icon" aria-hidden="true">{ }</span><strong>API workers</strong><span id="systemsWorkerDetail">2 replicas</span></div>
+                                <div class="systems-node"><span class="systems-node-icon" aria-hidden="true">▱</span><strong>Database</strong><span id="systemsDatabaseDetail">2 query slots</span></div>
+                            </div>
+                            <p id="systemsQueueDetail" class="systems-queue-detail">Admission queue disabled · excess traffic is rejected</p>
+                            <div class="systems-chart-heading"><h4>Last wave · in-flight requests</h4><span><i class="systems-key workers"></i>Workers <i class="systems-key database"></i>Database <i class="systems-key queue"></i>Queue</span></div>
+                            <svg id="systemsChart" viewBox="0 0 600 190" role="img" aria-label="Run a wave to see its request timeline"></svg>
+                            <dl id="systemsWaveMetrics" class="systems-wave-metrics">
+                                <div><dt>p95 · delivered</dt><dd id="systemsP95">—</dd></div><div><dt>Cache hit rate</dt><dd id="systemsHits">—</dd></div><div><dt>Failed / offered</dt><dd id="systemsFailures">—</dd></div>
+                            </dl>
+                            <p id="systemsInsight" class="systems-insight">Plan capacity, run a wave, then use the measurements to guide your next decision.</p>
+                        </div>
+                        <form id="systemsControls" class="systems-controls">
+                            <h3>Your architecture</h3><p>Changes apply to the next wave. Capacity is billed once per wave.</p>
+                            <fieldset id="systemsConfig">
+                                <label for="systemsReplicas">API replicas <span>4 credits each</span></label><select id="systemsReplicas"><option value="1">1 replica · 2 slots</option><option value="2" selected>2 replicas · 4 slots</option><option value="3">3 replicas · 6 slots</option><option value="4">4 replicas · 8 slots</option><option value="5">5 replicas · 10 slots</option></select>
+                                <label for="systemsDatabase">Database capacity <span>6 credits per pool</span></label><select id="systemsDatabase"><option value="1">1 pool · 2 query slots</option><option value="2">2 pools · 4 query slots</option><option value="3">3 pools · 6 query slots</option><option value="4">4 pools · 8 query slots</option></select>
+                                <label class="systems-toggle"><input id="systemsCache" type="checkbox"><span><strong>Read-through cache</strong><small>3 credits · 3-second TTL · writes invalidate</small></span></label>
+                                <label class="systems-toggle"><input id="systemsQueue" type="checkbox"><span><strong>Bounded admission queue</strong><small>2 credits · 60 requests · 1.2-second timeout</small></span></label>
+                            </fieldset>
+                            <div class="systems-cost"><span>Next wave cost</span><strong id="systemsCost">14 credits</strong></div>
+                            <button id="systemsRun" type="submit">Run wave 1 <span aria-hidden="true">→</span></button>
+                            <p id="systemsStatus" role="status" aria-atomic="true">Ready when you are. There’s no timer while you plan.</p>
+                        </form>
+                    </div>
+                    <div id="systemsDebrief" class="systems-debrief" hidden tabindex="-1"><p class="eyebrow">LAUNCH DEBRIEF</p><h3 id="systemsResult"></h3><p id="systemsResultDetail"></p></div>
+                </div>
+                <div class="systems-run-tools"><label for="systemsSeed">Workload seed</label><input id="systemsSeed" type="number" min="0" max="4294967295" value="2026" step="1"><button id="systemsNew" type="button" class="secondary">New run</button><button id="systemsExport" type="button" class="secondary" disabled>Export replay</button><label class="systems-import" for="systemsImport">Load replay<input id="systemsImport" type="file" accept=".json,application/json"></label></div>
+                <details class="systems-details" open><summary>Decision log · inspect every trade-off</summary><div class="systems-table-viewport" tabindex="0" role="region" aria-label="Scrollable decision log"><table><thead><tr><th scope="col">Wave</th><th scope="col">API / DB pools</th><th scope="col">Cache / Queue</th><th scope="col">Cost</th><th scope="col">On time</th><th scope="col">p95</th></tr></thead><tbody id="systemsHistory"><tr><td colspan="6">Your first decision starts the log.</td></tr></tbody></table></div></details>
+                <details class="systems-details"><summary>Under the hood · the engineering behind the game</summary>
+                    <div class="systems-engineering-notes">
+                        <div><h3>Determinism &amp; replay</h3><p>A seeded workload is generated before execution. Identical seeds and decisions produce identical results. Export a run as versioned JSON, then load it to reproduce the entire decision history.</p></div>
+                        <div><h3>Queues &amp; contention</h3><p>Each replica has two worker slots; each database pool has two query slots. A worker stays occupied while waiting for the database. A bounded queue absorbs bursts but adds latency. Expired requests release their slots.</p></div>
+                        <div><h3>Metrics from requests</h3><p>Every offered request ends as delivered, rejected, timed out, or failed during an outage. The SLO includes failures in its denominator. p95 is computed from delivered-request latencies; the log and graph show the actual simulated outcomes.</p></div>
+                        <div><h3>A model you can inspect</h3><p>The simulation advances in 50 ms ticks. Each wave has 4 seconds of arrivals followed by a drain period. Cache hits take 25 ms. Pure rules, browser rendering, and regression tests live in separate files.</p></div>
+                    </div>
+                    <p class="systems-source-links"><a href="https://github.com/harrisong/personal-page/blob/master/js/systems-engine.js" target="_blank" rel="noopener noreferrer">Simulation source ↗</a><a href="https://github.com/harrisong/personal-page/blob/master/tests/systems-engine.test.cjs" target="_blank" rel="noopener noreferrer">Read the tests ↗</a></p>
+                </details>
+            </div>
+        </div>
 
         <div id="pong" class="section">
             <div class="game-container">
@@ -197,6 +266,96 @@
                     <p>• Numbers show adjacent mines</p>
                     <p>• Reveal every safe cell to win</p>
                 </div>
+            </div>
+        </div>
+
+        <div id="shobu" class="section">
+            <div class="game-container tabletop-game">
+                <p class="eyebrow tabletop-eyebrow">TWO PLAYERS · ONE SCREEN</p>
+                <h2>Shobu</h2>
+                <p class="game-description">Four boards. Two moves. One quiet contest. Push every opposing stone off any one board to win.</p>
+                <div class="shobu-turn-bar"><strong id="shobuTurn">Black to play</strong><span id="shobuTurnCount">Turn 1</span></div>
+                <div class="shobu-phases" aria-label="Turn phases"><span id="shobuPassive">01 · Passive move</span><span id="shobuAggressive">02 · Aggressive move</span></div>
+                <p id="shobuStatus" class="tabletop-status" role="status" aria-atomic="true"></p>
+                <div id="shobuBoards" class="shobu-boards" aria-describedby="shobuHelp"></div>
+                <div class="game-controls">
+                    <button id="shobuNew" type="button">New game</button>
+                    <button id="shobuUndo" type="button" class="secondary" disabled>Undo turn</button>
+                    <p id="shobuHelp">Select a stone, then an outlined destination. On each board, use arrow keys to move focus and <kbd>Enter</kbd> or <kbd>Space</kbd> to select.</p>
+                </div>
+                <details class="tabletop-rules">
+                    <summary>How to play Shobu</summary>
+                    <ol>
+                        <li><strong>Black starts.</strong> Black’s home boards are below the divider; White’s are above. Dark boards are on the left, light boards on the right.</li>
+                        <li><strong>Passive move:</strong> move your stone on either of your home boards 1 or 2 squares in a straight line, including diagonals. Every square on the path must be empty.</li>
+                        <li><strong>Aggressive move:</strong> move one of your stones in exactly the same direction and distance on either board of the opposite color. You may push a single opposing stone, including off the edge. You cannot jump, push your own stone, or push two stones.</li>
+                        <li>Only passive moves with a legal aggressive follow-up are offered. Remove every opposing stone from any one board to win. A player with no legal turn also loses.</li>
+                    </ol>
+                    <p>Undo reverses the current passive move or the previous full turn. <a href="https://rules.dized.com/game/VJQ5V5aAR4aqK31q1V1OXA/shobu" target="_blank" rel="noopener noreferrer">Read the Shobu rules ↗</a></p>
+                </details>
+            </div>
+        </div>
+
+        <div id="catan" class="section">
+            <div class="game-container tabletop-game">
+                <p class="eyebrow tabletop-eyebrow">THE ISLAND TABLE · 3–4 LOCAL PLAYERS</p>
+                <h2>Catan · Compact</h2>
+                <p class="game-description">Settle an island together, then find your own way to ten points. A streamlined, open-hand game for friends sharing one screen.</p>
+                <div class="tabletop-toolbar">
+                    <label for="catanPlayers">Players in next game</label>
+                    <select id="catanPlayers"><option value="3">3 players</option><option value="4">4 players</option></select>
+                    <button id="catanNew" type="button" class="secondary">New island</button>
+                </div>
+                <p id="catanStatus" class="tabletop-status" role="status" aria-atomic="true" tabindex="-1"></p>
+                <div class="catan-layout">
+                    <div class="catan-island-panel">
+                        <div class="catan-map-viewport" role="region" aria-label="Scrollable Catan island" tabindex="0" aria-describedby="catanMapHelp">
+                            <div id="catanMap" class="catan-map"></div>
+                        </div>
+                        <p id="catanMapHelp" class="tabletop-help">Outlined sites are legal. Tap one, or use the site picker. The island scrolls on small screens; arrow keys cycle focused sites.</p>
+                        <div id="catanSiteControls" class="catan-site-controls" hidden>
+                            <label for="catanSite">Choose a site</label><select id="catanSite"></select><button id="catanPlace" type="button">Place</button>
+                        </div>
+                    </div>
+                    <aside class="catan-sidebar" aria-label="Turn controls">
+                        <div class="catan-turn-heading"><h3 id="catanTurn">Red’s turn</h3><span id="catanDice" aria-label="Dice not rolled">—</span></div>
+                        <div id="catanHand" class="catan-hand" aria-label="Current player resources"></div>
+                        <div class="catan-turn-actions"><button id="catanRoll" type="button">Roll dice</button><button id="catanEnd" type="button" class="secondary" disabled>End turn</button></div>
+                        <div id="catanBuild" class="catan-build" role="group" aria-label="Build options">
+                            <button type="button" class="secondary" data-build="road" aria-pressed="false"><span>Road</span><small>1 wood · 1 brick</small></button>
+                            <button type="button" class="secondary" data-build="settlement" aria-pressed="false"><span>Settlement · 1 point</span><small>1 wood · 1 brick · 1 wool · 1 grain</small></button>
+                            <button type="button" class="secondary" data-build="city" aria-pressed="false"><span>City · 2 points total</span><small>2 grain · 3 ore</small></button>
+                        </div>
+                        <form id="catanDiscard" class="catan-context" hidden><h4 id="catanDiscardTitle">Discard resources</h4><div id="catanDiscardFields"></div><button type="submit">Discard selected cards</button></form>
+                        <div id="catanSteal" class="catan-context" hidden><h4>Choose a player to steal from</h4><div id="catanVictims"></div></div>
+                        <div id="catanOffer" class="catan-context" hidden><p id="catanOfferText"></p><div class="catan-turn-actions"><button id="catanAccept" type="button">Accept trade</button><button id="catanDecline" type="button" class="secondary">Decline / cancel</button></div></div>
+                        <details class="catan-trade-panel">
+                            <summary>Trade resources</summary>
+                            <form id="catanTrade"><fieldset id="catanTradeFields">
+                                <label for="catanPartner">Trade with</label><select id="catanPartner"></select>
+                                <div class="catan-trade-row"><label for="catanGive">Give</label><select id="catanGive"></select><input id="catanGiveCount" type="number" min="1" max="19" value="4" required aria-label="Number of resources to give"></div>
+                                <div class="catan-trade-row"><label for="catanReceive">Get</label><select id="catanReceive"></select><input id="catanReceiveCount" type="number" min="1" max="19" value="1" required aria-label="Number of resources to receive"></div>
+                                <p>The bank trades 4 of one resource for 1 of another. Player trades need the other player’s agreement.</p>
+                                <button type="submit">Propose trade</button>
+                            </fieldset></form>
+                        </details>
+                        <p id="catanFeedback" class="tabletop-feedback" role="status"></p>
+                    </aside>
+                </div>
+                <div id="catanScores" class="catan-scores" aria-label="Players and scores"></div>
+                <details class="tabletop-rules">
+                    <summary>How to play this compact edition</summary>
+                    <ol>
+                        <li><strong>Set up:</strong> place a settlement and an attached road, in player order, then again in reverse. Your second settlement gives you one resource from each neighboring terrain.</li>
+                        <li><strong>Roll:</strong> numbered hexes produce for every adjacent settlement (1 card) or city (2 cards). The robber blocks its hex. The bank starts with 19 of each resource.</li>
+                        <li><strong>A seven:</strong> anyone holding more than 7 resource cards chooses half to discard, rounded down. The active player then moves the robber and steals one random resource from an adjacent opponent.</li>
+                        <li><strong>Build and trade:</strong> extend your roads, settle at connected intersections at least two edges from other buildings, or upgrade your settlements to cities. An opposing building blocks road extension through that intersection. Each player has 15 roads, 5 settlements, and 4 cities.</li>
+                        <li><strong>Win:</strong> reach 10 points from buildings on your turn. A settlement is 1 point; its city upgrade is 2 points total. End your turn when you’re done trading and building.</li>
+                    </ol>
+                    <p>This compact edition uses building points, 4:1 bank trades, and player trades. It omits development cards, ports, Longest Road, and Largest Army. All hands are visible, and trades are agreed at the shared screen.</p>
+                </details>
+                <details class="tabletop-rules"><summary>Island and pieces · text view</summary><div id="catanTextBoard"></div></details>
+                <details class="tabletop-rules"><summary>Recent turns and bank</summary><p id="catanBank"></p><ol id="catanLog"></ol></details>
             </div>
         </div>
 
@@ -357,39 +516,52 @@
         <div id="earth" class="section">
             <div class="game-container">
                 <h2>Earth Clock</h2>
-                <p class="game-description">Two cities. One moment. Explore the planet as daylight moves around it.</p>
+                <p class="game-description">Two cities, one current. Follow twin streams of energy across the Pacific as Seattle and Hong Kong move through the day.</p>
                 <div class="earth-dashboard">
                     <div class="earth-dashboard-header">
-                        <p class="eyebrow"><span aria-hidden="true"></span> A SHARED PLANET</p>
+                        <p class="eyebrow"><span aria-hidden="true"></span> THE PACIFIC CONNECTION</p>
                         <p id="earthUTC">Universal time</p>
                     </div>
                     <div class="earth-layout">
                         <div class="earth-view">
-                            <canvas id="earthCanvas" width="600" height="600" tabindex="0" aria-label="Interactive Earth globe. Drag or use the arrow keys to rotate."></canvas>
+                            <div class="earth-view-heading"><span>SEA <span aria-hidden="true">⇄</span> HKG</span><span id="earthMapStatus" role="status">Loading high-resolution geography</span></div>
+                            <div class="earth-globe-stage">
+                            <canvas id="earthCanvas" width="600" height="600" tabindex="0" aria-label="Interactive Earth globe with amber energy flowing from Seattle to Hong Kong and cyan energy returning. Drag or use the arrow keys to rotate."></canvas>
                             <span id="seattleLabel" class="earth-marker-label" aria-hidden="true" hidden>Seattle</span>
                             <span id="hongkongLabel" class="earth-marker-label" aria-hidden="true" hidden>Hong Kong</span>
                             <p id="earthFallback" class="earth-fallback" hidden>The 3D view isn’t available in this browser. The city clocks are still live.</p>
-                            <div class="earth-view-controls">
-                                <p>Drag to explore <span aria-hidden="true">↔</span></p>
-                                <button id="earthSpin" type="button" aria-pressed="true">Auto-rotate on</button>
                             </div>
+                            <div class="earth-view-controls">
+                                <button id="earthOverview" type="button">Pacific view <span aria-hidden="true">↗</span></button>
+                                <button id="earthEnergy" type="button" aria-pressed="true">Energy flow on</button>
+                                <button id="earthSpin" type="button" aria-pressed="false">Auto-rotate off</button>
+                            </div>
+                            <p class="earth-interaction-hint">Drag to explore · Arrow keys to rotate</p>
                         </div>
                         <div class="earth-cities">
                             <article class="earth-city" id="seattleInfo">
                                 <div class="earth-city-heading"><h3><span class="city-dot seattle-dot" aria-hidden="true"></span>Seattle</h3><span id="seattleZone" class="city-zone">Pacific time</span></div>
+                                <p class="earth-coordinates">SEA <span aria-hidden="true">/</span> 47.6062° N · 122.3321° W</p>
                                 <time id="seattleTime" class="city-time">--:--:--</time>
                                 <div class="earth-city-details"><p id="seattleDate"></p><span id="seattleDaylight" class="city-daylight"></span></div>
                                 <button type="button" class="earth-locate" data-earth-city="seattle">Locate Seattle <span aria-hidden="true">↗</span></button>
                             </article>
+                            <div class="earth-link" aria-label="Two visual energy routes connecting Seattle and Hong Kong">
+                                <div class="earth-link-heading"><span>PACIFIC LINK</span><span id="earthDistance">Great-circle connection</span></div>
+                                <div class="earth-lane outbound"><span>SEA <span aria-hidden="true">→</span> HKG</span><span class="earth-lane-track" aria-hidden="true"><i></i></span></div>
+                                <div class="earth-lane inbound"><span>HKG <span aria-hidden="true">→</span> SEA</span><span class="earth-lane-track" aria-hidden="true"><i></i></span></div>
+                                <p id="earthOffset">Hong Kong +16h</p>
+                            </div>
                             <article class="earth-city" id="hongkongInfo">
                                 <div class="earth-city-heading"><h3><span class="city-dot hongkong-dot" aria-hidden="true"></span>Hong Kong</h3><span id="hongkongZone" class="city-zone">Hong Kong time</span></div>
+                                <p class="earth-coordinates">HKG <span aria-hidden="true">/</span> 22.3193° N · 114.1694° E</p>
                                 <time id="hongkongTime" class="city-time">--:--:--</time>
                                 <div class="earth-city-details"><p id="hongkongDate"></p><span id="hongkongDaylight" class="city-daylight"></span></div>
                                 <button type="button" class="earth-locate" data-earth-city="hongkong">Locate Hong Kong <span aria-hidden="true">↗</span></button>
                             </article>
                         </div>
                     </div>
-                    <div class="earth-dashboard-footer"><p>Local times follow daylight saving time.</p><a id="earthMapCredit" href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Map: Natural Earth <span aria-hidden="true">↗</span></a></div>
+                    <div class="earth-dashboard-footer"><p>Live local times · Daylight-saving aware · Energy routes are a visual connection.</p><a id="earthMapCredit" href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Geography: Natural Earth <span aria-hidden="true">↗</span></a></div>
                 </div>
             </div>
         </div>
@@ -435,6 +607,10 @@
     <script src="puzzles.js"></script>
     <script src="js/puzzle-engines.js"></script>
     <script src="js/extra-games.js"></script>
+    <script src="js/tabletop-engines.js"></script>
+    <script src="js/tabletop.js"></script>
+    <script src="js/systems-engine.js"></script>
+    <script src="js/systems-game.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

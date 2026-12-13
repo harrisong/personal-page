@@ -20,6 +20,16 @@ Open <http://localhost:8080>. No install or build step is required.
 - `js/puzzle-engines.js`, `js/extra-games.js` — 2048 and Snake rules, rendering, keyboard/swipe controls, and optional local best scores. 2048 supports undo and continued play past 2048; Snake has three speeds and pauses when the page is hidden or another experiment is selected. Direct links: `playground.html#merge` and `#snake`.
 - `playground.html`, `css/playground.css`, `app.js`, and the root experiment scripts — the original interactive games, clocks, and visualizers.
 - `puzzles.js` — Sliding Tiles (3 × 3 / 4 × 4), Lights Out (3 × 3 / 5 × 5), and six 5 × 5 Nonograms. All three use DOM buttons with arrow-key navigation, Enter/Space activation, undo, and restart. Sliding Tiles and Lights Out generate solvable boards; Lights Out also offers hints. Nonogram has a touch-friendly fill/mark-empty tool and optional right-click marking. Direct links: `playground.html#sliding`, `#lightsout`, and `#nonogram`.
+- `js/tabletop-engines.js`, `js/tabletop.js`, `css/tabletop.css` — local Shobu and compact Catan. Shobu enforces both move phases, legal pushes, and complete-turn undo. Catan supports 3–4 players, snake-order setup, a randomized 19-hex island, dice/production, finite resource banks, roads/settlements/cities, the robber/discards/stealing, 4:1 bank trades, and accepted/declined player trades. This compact edition scores buildings to 10 points and omits development cards, ports, and bonus awards. Direct links: `playground.html#shobu` and `#catan`.
+- `js/systems-engine.js`, `js/systems-game.js`, `css/systems.css` — **Keep It Running**, the portfolio’s playable engineering showcase at `playground.html#systems`. Its homepage feature links visitors directly to the challenge.
+
+## Keep It Running: engineering showcase
+
+Visitors configure an API tier, database capacity, a read-through cache, and a bounded queue for ten forecast traffic waves. The goal is to deliver 95% of requests within 500 ms while spending at most 320 credits. Workloads include traffic spikes, a slow database, write-heavy demand, cold cache keys, and a worker outage. The default seed is `2026`; a regression test verifies that it can be won within budget.
+
+The pure engine generates each seeded request trace before simulating an architecture. It advances in 50 ms ticks through four seconds of arrivals and a drain period, tracks requests through worker and database slots, expires queued/in-flight requests after 1.2 seconds, and explicitly accounts for overload and outage failures. A worker waiting for the database still occupies its slot. Read-cache hits take 25 ms; database reads populate a three-second TTL, and writes invalidate the key.
+
+Graphs, delivered-request p95, cache hit rate, utilization, SLO attainment, and the decision log all come from that model. The SLO denominator includes failed requests. Versioned JSON replay files contain only the seed and decisions; importing a replay recalculates all outcomes and supports continuing partial runs. The UI has no background game loop, uses standard keyboard/touch controls, and preserves the run across experiment switches. The in-game **Under the hood** panel links to the engine and tests.
 
 The primary contact button and footer link to [Cheuk Ming Ng’s LinkedIn profile](https://www.linkedin.com/in/cheuk-ming-ng-85958542/). To add a résumé, place the document in the repository and link to it from the contact section.
 
@@ -41,14 +51,18 @@ GitHub Pages serves the root of `master`. Push updates to `master` to publish at
 
 ## Browser checks
 
-Run the dependency-free 2048 and Snake rule checks with Node.js 18 or newer:
+Run the dependency-free game-rule and deterministic simulation checks with Node.js 18 or newer:
 
 ```sh
-node --test tests/puzzle-engines.test.cjs
+node --test tests/*.test.cjs
 ```
 
 Verify desktop and mobile layouts, keyboard navigation, in-page anchors, project links, and the playground selector. The homepage supports reduced-motion preferences and remains usable with JavaScript disabled. The Earth Clock experiment uses Three.js from a CDN and needs WebGL.
 
 Playground canvases redraw at the displayed size multiplied by `devicePixelRatio`, including after resizing or switching monitors. The Earth Clock sets its WebGL pixel ratio separately. Wide trie and Minesweeper boards scroll within their panels to keep text and cells legible; clock tiles use flat, high-contrast styling. When changing rendering code, check standard/Retina pixel densities, resized board hit targets, and that game state and pixel-art previews survive a resize.
 
-The Earth Clock uses a self-hosted 2048 × 1024 map derived from public-domain Natural Earth data (see `assets/earth-map-LICENSE.txt`). Its city cards use IANA time zones with daylight-saving support; a UTC solar-position approximation drives geographic day/night lighting. The globe supports pointer/touch dragging, arrow keys, city-locate buttons, and a rotation toggle. It initializes only when selected, pauses animation when hidden, and respects reduced-motion preferences. City times remain available if WebGL cannot initialize.
+The Earth Clock uses a lossless 4096 × 2048 land mask and about 35,000 vector coastline points derived from Natural Earth v5.1.2’s 1:50m geography (see `assets/earth-map-LICENSE.txt`). The mask shader keeps land edges crisp, a separate 3D coastline layer retains detail at high pixel densities, and the latitude/longitude grid is drawn procedurally. Regenerate the assets with `python3 scripts/build-earth-assets.py /path/to/ne_50m_land.geojson` (requires Pillow); the source URL is in the script and license file.
+
+Two raised, offset great-circle lanes connect Seattle and Hong Kong: amber toward Hong Kong and cyan toward Seattle, with moving pulses and endpoint rings. The **Pacific view** frames both cities. **Energy flow** and **Auto-rotate** are independent controls; the initial view holds the globe still while energy flows. Reduced-motion preferences start both effects paused. GPU animation and the sidebar’s stream indicators pause when the experiment or browser tab is hidden. Geography loads only when Earth Clock is selected, and city clocks stay usable if WebGL or map assets fail.
+
+City times use IANA time zones with daylight-saving support; a UTC solar-position approximation drives geographic day/night lighting. The displayed city-time difference updates from 16 hours in Seattle’s winter to 15 in summer. The connection length is the approximately 10,414 km great-circle distance; energy lanes are a visual effect. Check both flow directions, independent motion controls, mouse/touch/keyboard rotation, city locating, standard/Retina displays, reduced motion, and map/WebGL fallbacks when editing the clock.

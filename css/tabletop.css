@@ -1,0 +1,119 @@
+/* Local tabletop games: warm boards, crisp pieces, and a readable shared table. */
+.tabletop-game { --player-0: #aa452a; --player-1: #326a9b; --player-2: #426c3b; --player-3: #825181; }
+.tabletop-eyebrow { margin-bottom: 12px; color: var(--accent); }
+.tabletop-status { max-width: 780px; margin: 18px auto; padding: 13px 18px; border: 1px solid #d7dfce; border-radius: 7px; background: #f0f4e9; color: var(--ink); font-size: 13px; font-weight: 650; }
+.tabletop-help, .tabletop-feedback { color: var(--muted); font-size: 11px; }
+.tabletop-feedback:not(:empty) { margin-top: 15px; color: var(--accent); }
+.tabletop-rules { margin: 22px auto 0; max-width: 900px; padding: 15px 0; border-top: 1px solid var(--line); text-align: left; font-size: 12px; color: var(--muted); }
+.tabletop-rules summary, .catan-trade-panel summary { min-height: 32px; color: var(--ink); font-size: 13px; font-weight: 650; cursor: pointer; }
+.tabletop-rules ol { margin: 12px 0; padding-left: 24px; }
+.tabletop-rules li + li { margin-top: 8px; }
+.tabletop-rules a { text-decoration: underline; text-underline-offset: 3px; }
+.tabletop-toolbar { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12px; }
+.tabletop-game [hidden] { display: none !important; }
+
+.shobu-turn-bar, .shobu-phases { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: min(590px, 100%); margin: 18px auto 0; }
+.shobu-turn-bar strong { font-size: 16px; }
+.shobu-turn-bar > span { color: var(--muted); font: 11px var(--mono); }
+.shobu-phases { gap: 6px; }
+.shobu-phases > span { flex: 1; padding: 10px 5px; border-bottom: 2px solid var(--line); color: var(--muted); font-size: 11px; }
+.shobu-phases > span.is-active { border-color: var(--accent); color: var(--accent); font-weight: 750; }
+#shobuStatus { max-width: 590px; min-height: 64px; display: grid; place-items: center; }
+.shobu-boards { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 20px; max-width: 590px; margin: 24px auto; }
+.shobu-boards::after { content: ''; position: absolute; top: calc(50% + 1px); left: 0; right: 0; border-top: 2px dashed #aa9775; pointer-events: none; }
+.shobu-board-panel { min-width: 0; padding: 10px; border: 2px solid transparent; border-radius: 10px; }
+.shobu-board-panel.is-home { border-color: #759587; }
+.playground-page .shobu-board-panel h3 { margin: 0 0 9px; font-size: 11px; letter-spacing: 0; font-weight: 650; color: var(--muted); }
+.shobu-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 7px; background: #8b6a4d; border-radius: 6px; }
+.shobu-board-panel[data-color='light'] .shobu-board { background: #d9c5a3; }
+.playground-page .game-container .shobu-cell { position: relative; display: grid; place-items: center; width: 100%; min-width: 0; min-height: 0; aspect-ratio: 1; padding: 0; border: 1px solid #b09170; border-radius: 3px; background: #a17e5b; touch-action: manipulation; }
+.playground-page .game-container [data-color='light'] .shobu-cell { background: #ecddc1; border-color: #c8b591; }
+.playground-page .game-container .shobu-cell:hover { border-color: #fff; }
+.shobu-stone { display: block; width: 68%; aspect-ratio: 1; border-radius: 46% 50% 43% 48%; background: #22302c; border: 1px solid #15221c; box-shadow: 0 2px 1px #0003; pointer-events: none; }
+.shobu-stone[data-stone='2'] { background: #fffdf3; border-color: #9e9e90; }
+.shobu-stone[data-stone='0'] { visibility: hidden; }
+.playground-page .game-container .shobu-cell.is-selected { outline: 3px solid #f4bf62; outline-offset: -3px; }
+.playground-page .game-container .shobu-cell.is-destination::after { content: ''; position: absolute; inset: 14%; border: 3px dashed #205850; border-radius: 50%; pointer-events: none; }
+.playground-page .game-container [data-color='dark'] .shobu-cell.is-destination::after { border-color: #fff5d6; }
+.shobu-cell.can-select .shobu-stone { box-shadow: 0 0 0 2px #efbd67; }
+.playground-page .game-container .shobu-cell:focus-visible { z-index: 1; outline-color: #ca632d; outline-offset: 1px; }
+.shobu-board-count { margin-top: 8px; color: var(--muted); font: 10px var(--mono); }
+
+.catan-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start; text-align: left; margin-top: 24px; }
+.catan-island-panel { min-width: 0; }
+.catan-map-viewport { max-width: 100%; overflow: auto; border: 1px solid #cbd8d5; border-radius: 10px; background: #e6eeeb; }
+.catan-map { position: relative; width: 100%; min-width: 540px; aspect-ratio: 600 / 560; }
+.catan-map svg { width: 100%; height: 100%; }
+.catan-hex { stroke: #fffefa; stroke-width: 3; }
+.catan-hex.is-producing { stroke: #245b50; stroke-width: 5; }
+.catan-terrain-label { fill: #253d35; font: 700 9px var(--mono); letter-spacing: .7px; text-anchor: middle; }
+.catan-number { fill: #fffaf0; stroke: #8b947e; stroke-width: 1; }
+.catan-number-text { fill: #263f35; font: 700 15px var(--mono); text-anchor: middle; }
+.catan-number-text.is-red { fill: #a14228; }
+.catan-robber-label { fill: #263f35; font: 700 8px var(--mono); text-anchor: middle; letter-spacing: .3px; }
+.catan-road-outline { stroke: #fffaf0; stroke-width: 11; stroke-linecap: round; }
+.catan-road { stroke-width: 7; stroke-linecap: round; }
+.catan-building { stroke: #fffaf0; stroke-width: 2; stroke-linejoin: round; }
+.catan-piece-number { fill: white; font: 700 9px var(--mono); text-anchor: middle; pointer-events: none; }
+.playground-page .game-container .catan-target { position: absolute; display: grid; place-items: center; width: 30px; height: 30px; min-height: 0; padding: 0; transform: translate(-50%, -50%); border: 2px dashed #245b50; border-radius: 50%; background: #fffefacc; color: #183b3a; font: 700 9px var(--mono); touch-action: manipulation; }
+.playground-page .game-container .catan-target[data-kind='road'] { width: 28px; height: 25px; border-radius: 6px; }
+.playground-page .game-container .catan-target[data-kind='robber'] { width: 48px; height: 48px; background: #fffefa; font-size: 12px; }
+.playground-page .game-container .catan-target:hover { background: #d5e6cd; border-color: #163f34; }
+.playground-page .game-container .catan-target:focus-visible { z-index: 2; outline-offset: 2px; }
+.catan-island-panel > .tabletop-help { padding: 10px 3px; }
+.catan-site-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 8px; }
+.catan-site-controls label { grid-column: 1 / -1; font-size: 11px; color: var(--muted); }
+.catan-site-controls select { width: 100%; min-width: 0; }
+.catan-sidebar { padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: #f6f7f0; }
+.catan-turn-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.playground-page .catan-turn-heading h3 { margin: 0; font-size: 17px; }
+#catanDice { border: 1px solid #b2c1ad; border-radius: 6px; background: #fffefa; padding: 5px 9px; color: var(--ink); font: 13px var(--mono); }
+.catan-hand { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; margin: 18px 0; }
+.catan-resource { padding: 8px 0; border-radius: 4px; background: #e5ebdf; text-align: center; }
+.catan-resource dt { color: var(--muted); font-size: 9px; text-transform: capitalize; }
+.catan-resource dd { color: var(--ink); font: 700 20px var(--mono); }
+.catan-turn-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.playground-page .game-container .catan-turn-actions button { flex: 1; padding-inline: 10px; }
+.catan-build { display: grid; gap: 7px; margin-top: 16px; }
+.playground-page .game-container .catan-build button { display: flex; flex-direction: column; align-items: flex-start; padding: 10px 12px; text-align: left; }
+.catan-build small { font-size: 9px; font-weight: 400; margin-top: 3px; }
+.playground-page .game-container .catan-build button[aria-pressed='true'] { border-color: var(--teal); background: #dce8d7; }
+.catan-context, .catan-trade-panel { margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--line); font-size: 12px; }
+.catan-context h4 { margin: 0 0 12px; font-size: 13px; }
+#catanDiscardFields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+#catanDiscardFields label { display: flex; flex-direction: column; gap: 4px; text-transform: capitalize; }
+#catanDiscardFields input { width: 100%; }
+#catanVictims { display: flex; flex-wrap: wrap; gap: 8px; }
+#catanOfferText { margin-bottom: 12px; }
+#catanTradeFields { display: grid; gap: 9px; min-width: 0; padding: 8px 0 0; margin: 0; border: 0; }
+#catanTradeFields > p { font-size: 10px; color: var(--muted); }
+.catan-trade-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) 58px; gap: 5px; align-items: center; }
+.playground-page .catan-trade-row input { min-width: 0; width: 100%; padding-inline: 8px; }
+.catan-trade-row select { min-width: 0; }
+.catan-scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 24px; text-align: left; }
+.catan-player { padding: 14px 16px; border: 1px solid var(--line); border-top: 3px solid var(--player-color); border-radius: 7px; background: #fffefa; }
+.catan-player.is-current { background: #eef4e8; border-color: var(--player-color); }
+.catan-player-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; }
+.catan-player-heading > strong { color: var(--player-color); }
+.catan-player > p { margin-top: 6px; color: var(--muted); font-size: 10px; }
+#catanTextBoard p { margin: 10px 0; }
+#catanTextBoard table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 11px; }
+#catanTextBoard th, #catanTextBoard td { padding: 8px 5px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+
+@media (max-width: 1000px) {
+    .catan-layout { grid-template-columns: minmax(0, 1fr); }
+    .catan-map { width: min(650px, 100%); margin-inline: auto; }
+    .catan-sidebar { max-width: 650px; width: 100%; margin-inline: auto; }
+}
+@media (max-width: 500px) {
+    .shobu-boards { gap: 28px 4px; }
+    .shobu-board-panel { padding: 4px 0; }
+    .shobu-board { gap: 2px; padding: 4px; }
+    .playground-page .shobu-board-panel h3 { font-size: 9px; }
+    .shobu-board-count { font-size: 8px; }
+    .shobu-cell.can-select .shobu-stone { box-shadow: 0 0 0 1px #efbd67; }
+    .catan-sidebar { padding: 16px; }
+    .catan-scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .catan-player { padding: 10px; }
+    .catan-player-heading { flex-wrap: wrap; gap: 3px; }
+}

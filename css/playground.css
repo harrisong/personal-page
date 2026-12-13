@@ -129,49 +129,78 @@
 .playground-page .game-container .nonogram-board .puzzle-cell.is-filled { background: var(--teal); border-color: var(--teal); color: #fffefa; }
 .playground-page .game-container .nonogram-board .puzzle-cell.is-crossed { color: var(--muted); background: #f4f6ef; }
 
-/* Earth Clock: a quiet observatory with live, time-zone-aware city readouts. */
-.earth-dashboard { overflow: hidden; border: 1px solid #2a4650; border-radius: 12px; background: #0d242e; color: #f1f4e9; text-align: left; }
+/* Earth Clock: sharp geographic detail and two directed Pacific energy lanes. */
+.earth-dashboard { overflow: hidden; border: 1px solid #2a4d59; border-radius: 14px; background: #091d29; color: #f1f4e9; text-align: left; }
 .earth-dashboard-header, .earth-dashboard-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 21px 27px; }
-.earth-dashboard-header { border-bottom: 1px solid #27414a; }
-.earth-dashboard-header .eyebrow { display: flex; align-items: center; gap: 9px; color: #b5cdc1; font-size: 9px; }
-.earth-dashboard-header .eyebrow > span { width: 5px; height: 5px; border-radius: 50%; background: #a9cdb6; }
+.earth-dashboard-header { border-bottom: 1px solid #27414a; background: #0d2430; }
+.earth-dashboard-header .eyebrow { display: flex; align-items: center; gap: 9px; color: #b4d5d3; font-size: 9px; }
+.earth-dashboard-header .eyebrow > span { width: 5px; height: 5px; border-radius: 50%; background: #77e5db; box-shadow: 0 0 9px #77e5db70; }
 #earthUTC { color: #b5c9cc; font: 11px var(--mono); font-variant-numeric: tabular-nums; }
-.earth-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(270px, 1fr); gap: 16px; align-items: center; padding: 10px 27px 20px 12px; }
-.earth-view { position: relative; min-width: 0; padding-bottom: 46px; background: radial-gradient(ellipse at 50% 45%, #1c3b45 0, #0d242e 65%); }
+.earth-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(275px, 1fr); gap: 22px; align-items: center; padding: 22px 27px 25px 20px; }
+.earth-view { position: relative; min-width: 0; }
+.earth-view-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 0 12px; color: #d2dfd4; font: 10px var(--mono); }
+.earth-view-heading > span:first-child { letter-spacing: 2px; }
+.earth-view-heading > span:first-child > span { margin-inline: 7px; color: #77e5db; }
+#earthMapStatus { color: #9ab6bd; font-size: 9px; }
+.earth-globe-stage { position: relative; background: radial-gradient(ellipse at 50% 50%, #183e49 0%, #0e2b38 40%, #091d29 70%); }
+.earth-globe-stage::before { content: ''; position: absolute; inset: 7%; border: 1px solid #254b5766; border-radius: 50%; pointer-events: none; }
+.earth-globe-stage::after { content: ''; position: absolute; inset: 3%; border: 1px dashed #23475377; border-radius: 50%; pointer-events: none; }
 .playground-page #earthCanvas { width: 100%; height: auto; aspect-ratio: 1; margin: 0; background: transparent; box-shadow: none; cursor: grab; touch-action: none; }
 .playground-page #earthCanvas:active { cursor: grabbing; }
-.earth-marker-label { position: absolute; padding: 4px 8px; transform: translate(-50%, -100%); border: 1px solid #506b71; border-radius: 5px; background: #102832; color: #f1f4e9; font-size: 10px; white-space: nowrap; pointer-events: none; }
-.earth-view-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 20px; padding-inline: 12px; }
+.earth-marker-label { position: absolute; padding: 4px 8px; transform: translate(-50%, -100%); border: 1px solid #506b71; border-radius: 5px; background: #0b202deb; color: #f1f4e9; font-size: 10px; white-space: nowrap; pointer-events: none; }
+#seattleLabel { border-color: #aa7c47; color: #ffd49d; }
+#hongkongLabel { border-color: #499e9d; color: #a9fff1; }
+.earth-view-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; padding-inline: 4px; }
 .earth-view-controls > p { color: #adc2c6; font-size: 11px; }
 .earth-view-controls > p > span { margin-left: 6px; }
-.playground-page .game-container #earthSpin { min-height: 38px; padding: 9px 13px; border: 1px solid #537079; border-radius: 5px; background: #16333d; color: #e4eee3; font-size: 10px; }
-.playground-page .game-container #earthSpin:hover { background: #254954; }
+.playground-page .game-container .earth-view-controls button { min-height: 40px; padding: 9px 12px; border: 1px solid #486774; border-radius: 5px; background: #112f3c; color: #dbece9; font-size: 10px; }
+.playground-page .game-container .earth-view-controls button:hover { background: #204553; border-color: #80b8bd; }
+.playground-page .game-container #earthEnergy[aria-pressed='true'] { border-color: #55a9a8; color: #9af5e5; background: #113b42; }
+.playground-page .game-container .earth-view-controls button:disabled { color: #829fa6; border-color: #35505a; background: #17303a; cursor: not-allowed; }
+.earth-interaction-hint { margin-top: 12px; color: #96b2ba; font-size: 10px; text-align: center; }
 .earth-cities { display: grid; gap: 14px; }
-.earth-city { min-width: 0; padding: 20px 22px 0; border: 1px solid #35515a; border-radius: 9px; background: #15313b; }
+.earth-city { --signal: #ffb86b; min-width: 0; padding: 20px 22px 0; border: 1px solid #35515a; border-top: 2px solid var(--signal); border-radius: 9px; background: linear-gradient(115deg, #153440, #102a36); }
+#hongkongInfo { --signal: #77e5db; }
 .earth-city-heading, .earth-city-details { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 .playground-page .earth-city h3 { display: flex; align-items: center; gap: 9px; margin: 0; color: #eef3e9; font-size: 15px; letter-spacing: -.2px; }
 .city-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-.seattle-dot { background: #efb56e; }
-.hongkong-dot { background: #9fd2c0; }
+.seattle-dot { background: #ffb86b; box-shadow: 0 0 9px #ffb86b40; }
+.hongkong-dot { background: #77e5db; box-shadow: 0 0 9px #77e5db40; }
 .city-zone { color: #b3c9cd; font: 10px var(--mono); }
-.city-time { display: block; margin-block: 14px 7px; font-family: var(--mono); font-size: clamp(27px, 3vw, 40px); font-weight: 400; letter-spacing: -1.5px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.earth-coordinates { margin-top: 9px; color: #9bb7c0; font: 8px var(--mono); letter-spacing: .15px; }
+.earth-coordinates > span { margin-inline: 5px; color: var(--signal); }
+.city-time { display: block; margin-block: 14px 7px; font-family: var(--mono); font-size: clamp(27px, 3vw, 40px); font-weight: 400; letter-spacing: -1.5px; line-height: 1.4; font-variant-numeric: tabular-nums; color: #f2f5ec; }
 .earth-city-details { color: #b5cbcf; font-size: 10px; }
 .city-daylight { color: #c1d9e8; }
 .city-daylight[data-daylight='true'] { color: #e3c393; }
 .playground-page .game-container .earth-locate { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 17px; padding: 10px 0; border: 0; border-top: 1px solid #35515a; border-radius: 0; background: transparent; color: #d0e1d6; font-size: 10px; font-weight: 500; text-align: left; }
 .playground-page .game-container .earth-locate:hover { background: transparent; color: #fff; }
 .earth-locate > span { font-size: 15px; }
+.earth-link { padding: 3px 14px; }
+.earth-link-heading { display: flex; justify-content: space-between; gap: 12px; color: #9dbfc6; font: 8px var(--mono); letter-spacing: .8px; }
+.earth-link-heading > span:last-child { color: #c6d9d3; letter-spacing: 0; }
+.earth-lane { display: flex; align-items: center; gap: 16px; margin-top: 12px; color: #ffb86b; font: 9px var(--mono); }
+.earth-lane.inbound { color: #77e5db; }
+.earth-lane > span:first-child { flex: 0 0 73px; }
+.earth-lane-track { display: block; position: relative; flex: 1; height: 3px; overflow: hidden; border-radius: 3px; background: #284651; }
+.earth-lane-track i { display: block; width: 30%; height: 100%; background: linear-gradient(90deg, transparent, currentColor); animation: earth-energy-stream 2.7s linear infinite; animation-play-state: paused; }
+.earth-lane.inbound i { background: linear-gradient(90deg, currentColor, transparent); animation-direction: reverse; }
+.earth-dashboard.energy-active .earth-lane-track i { animation-play-state: running; }
+#earthOffset { margin-top: 12px; text-align: right; color: #9cb6c1; font-size: 9px; }
+@keyframes earth-energy-stream { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
 .earth-dashboard-footer { border-top: 1px solid #27414a; color: #aec3c7; font-size: 9px; padding-block: 15px; }
 .earth-dashboard-footer a { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; }
 .earth-dashboard-footer a:hover { color: white; }
 .earth-dashboard :focus-visible { outline-color: #efb56e; }
 .earth-fallback { position: absolute; inset: 25% 10% auto; padding: 20px; color: #d6e2dc; font-size: 13px; text-align: center; }
+.earth-fallback[hidden], .earth-marker-label[hidden] { display: none; }
 
 @media (max-width: 900px) {
     .earth-layout { grid-template-columns: minmax(0, 1fr); padding: 8px 22px 22px; }
-    .earth-view { width: min(470px, 100%); margin-inline: auto; padding-bottom: 12px; }
+    .earth-view { width: min(600px, 100%); margin-inline: auto; padding-bottom: 12px; }
     .earth-cities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .earth-city { padding-inline: 17px; }
+    .earth-city { padding-inline: 17px; order: 1; }
+    .earth-link { grid-column: 1 / -1; order: 2; padding: 10px 17px 0; }
 }
 
 @media (max-width: 700px) {
@@ -196,7 +225,11 @@
     .earth-dashboard-header { flex-wrap: wrap; gap: 8px; padding: 18px; }
     .earth-layout { padding-inline: 13px; }
     .earth-cities { grid-template-columns: 1fr; }
-    .earth-city { padding: 18px 20px 0; }
+    .earth-city { padding: 18px 20px 0; order: 0; }
+    .earth-link { order: 0; padding: 6px 15px; }
+    .earth-view-heading { padding-inline: 0; }
+    #earthMapStatus { font-size: 8px; }
+    .playground-page .game-container .earth-view-controls button { padding-inline: 9px; min-height: 44px; }
     .city-time { font-size: 34px; }
     .earth-dashboard-footer { flex-direction: column; align-items: flex-start; gap: 4px; padding-inline: 18px; }
     .earth-marker-label { font-size: 9px; }
