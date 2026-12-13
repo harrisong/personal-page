@@ -32,9 +32,16 @@
                 <option value="binary">Binary Search</option>
                 </optgroup>
                 <optgroup label="Games">
+                <option value="snake">Snake</option>
                 <option value="pong">Pong Game</option>
                 <option value="connect4">Connect 4</option>
                 <option value="minesweeper">Minesweeper</option>
+                </optgroup>
+                <optgroup label="Puzzles">
+                <option value="merge">2048</option>
+                <option value="sliding">Sliding Tiles</option>
+                <option value="lightsout">Lights Out</option>
+                <option value="nonogram">Nonogram</option>
                 </optgroup>
                 <optgroup label="Clocks">
                 <option value="worldclock">World Clock</option>
@@ -47,7 +54,7 @@
                 </optgroup>
             </select>
             </div>
-            <p>12 experiments · Built to play with.</p>
+            <p><span id="experiment-count">17</span> experiments · Built to play with.</p>
             <noscript><p>These interactive experiments need JavaScript. <a href="./">Return to the portfolio</a>.</p></noscript>
         </div>
 
@@ -193,6 +200,115 @@
             </div>
         </div>
 
+        <div id="merge" class="section">
+            <div class="game-container">
+                <h2>2048</h2>
+                <p class="game-description">Small numbers, big possibilities. Slide matching tiles together and work your way to 2048.</p>
+                <dl class="game-stats"><div><dt>Score</dt><dd id="mergeScore">0</dd></div><div><dt>Best</dt><dd id="mergeBest">0</dd></div></dl>
+                <div id="mergeBoard" class="merge-board" role="group" aria-label="2048 game board" aria-describedby="mergeHelp" tabindex="0"></div>
+                <div class="direction-pad" role="group" aria-label="2048 direction controls">
+                    <button type="button" data-direction="up" aria-label="Slide up">↑</button>
+                    <button type="button" data-direction="left" aria-label="Slide left">←</button>
+                    <button type="button" data-direction="down" aria-label="Slide down">↓</button>
+                    <button type="button" data-direction="right" aria-label="Slide right">→</button>
+                </div>
+                <div class="game-controls">
+                    <button type="button" id="mergeNew">New game</button>
+                    <button type="button" id="mergeUndo" class="secondary" disabled>Undo move</button>
+                    <p id="mergeStatus" role="status"></p>
+                    <p id="mergeHelp">Swipe the board, use the direction buttons, or focus the board and press <kbd>↑</kbd> <kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd>. Equal tiles merge once per move.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="snake" class="section">
+            <div class="game-container">
+                <h2>Snake</h2>
+                <p class="game-description">A familiar little challenge. Collect a dot, grow a little longer, and leave yourself room to turn.</p>
+                <div class="algorithm-selector"><label for="snakeSpeed">Pace</label><select id="snakeSpeed"><option value="relaxed">Relaxed</option><option value="normal" selected>Classic</option><option value="fast">Quick</option></select></div>
+                <dl class="game-stats"><div><dt>Score</dt><dd id="snakeScore">0</dd></div><div><dt>Best</dt><dd id="snakeBest">0</dd></div></dl>
+                <canvas id="snakeCanvas" width="480" height="480" tabindex="0" aria-label="Snake game board" aria-describedby="snakeHelp snakeStatus"></canvas>
+                <div class="direction-pad" role="group" aria-label="Snake direction controls">
+                    <button type="button" data-direction="up" aria-label="Turn up">↑</button>
+                    <button type="button" data-direction="left" aria-label="Turn left">←</button>
+                    <button type="button" data-direction="down" aria-label="Turn down">↓</button>
+                    <button type="button" data-direction="right" aria-label="Turn right">→</button>
+                </div>
+                <div class="game-controls">
+                    <button type="button" id="snakeToggle">Start game</button>
+                    <button type="button" id="snakeNew" class="secondary">New game</button>
+                    <p id="snakeStatus" role="status"></p>
+                    <p id="snakeHelp">Use arrow keys, <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, a swipe, or the direction buttons. <kbd>Space</kbd> pauses. Switching experiments also pauses the game.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="sliding" class="section">
+            <div class="game-container">
+                <h2>Sliding Tiles</h2>
+                <p class="game-description">A little order from a little chaos. Slide the numbered tiles into order, left to right and top to bottom, with the gap last.</p>
+                <div class="algorithm-selector">
+                    <label for="slidingSize">Board:</label>
+                    <select id="slidingSize">
+                        <option value="3">3 × 3 · Eight tiles</option>
+                        <option value="4">4 × 4 · Fifteen tiles</option>
+                    </select>
+                </div>
+                <div id="slidingBoard" class="puzzle-board sliding-board" role="group" aria-label="Sliding tile board" aria-describedby="slidingInstructions"></div>
+                <div class="game-controls">
+                    <button id="slidingNew" type="button">New Puzzle</button>
+                    <button id="slidingRestart" type="button" class="secondary">Restart</button>
+                    <button id="slidingUndo" type="button" class="secondary" disabled>Undo</button>
+                    <p id="slidingStatus" role="status" aria-atomic="true"></p>
+                    <p id="slidingInstructions">Tap a tile next to the gap to slide it. Keyboard: <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> to focus a square, <kbd>Enter</kbd> or <kbd>Space</kbd> to move.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="lightsout" class="section">
+            <div class="game-container">
+                <h2>Lights Out</h2>
+                <p class="game-description">One switch, a small chain reaction. Each press flips a light and its neighbors above, below, left, and right. Turn them all off.</p>
+                <div class="algorithm-selector">
+                    <label for="lightsoutSize">Board:</label>
+                    <select id="lightsoutSize">
+                        <option value="3">3 × 3 · Warm-up</option>
+                        <option value="5" selected>5 × 5 · Classic</option>
+                    </select>
+                </div>
+                <div id="lightsoutBoard" class="puzzle-board lightsout-board" role="group" aria-label="Lights Out board" aria-describedby="lightsoutInstructions"></div>
+                <div class="game-controls">
+                    <button id="lightsoutNew" type="button">New Puzzle</button>
+                    <button id="lightsoutRestart" type="button" class="secondary">Restart</button>
+                    <button id="lightsoutUndo" type="button" class="secondary" disabled>Undo</button>
+                    <button id="lightsoutHint" type="button" class="secondary">Hint</button>
+                    <p id="lightsoutStatus" role="status" aria-atomic="true"></p>
+                    <p id="lightsoutInstructions">Tap a light to flip it. Keyboard: arrow keys to focus a square, <kbd>Enter</kbd> or <kbd>Space</kbd> to press. Filled circles are on; hollow circles are off.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="nonogram" class="section">
+            <div class="game-container">
+                <h2>Nonogram</h2>
+                <p class="game-description">Find the picture hiding in the numbers. Each clue describes a run of filled squares in that row or column, in order. Leave at least one empty square between runs; 0 means none.</p>
+                <div class="puzzle-tools" role="group" aria-label="Nonogram marking tool">
+                    <button id="nonogramFill" type="button" class="secondary" aria-pressed="true">■ Fill</button>
+                    <button id="nonogramCross" type="button" class="secondary" aria-pressed="false">× Mark empty</button>
+                </div>
+                <div class="puzzle-viewport" tabindex="0" role="region" aria-label="Scrollable Nonogram board">
+                    <div id="nonogramBoard" class="puzzle-board nonogram-board" role="group" aria-label="Nonogram board" aria-describedby="nonogramInstructions"></div>
+                </div>
+                <div class="game-controls">
+                    <button id="nonogramNew" type="button">Next Puzzle</button>
+                    <button id="nonogramRestart" type="button" class="secondary">Restart</button>
+                    <button id="nonogramUndo" type="button" class="secondary" disabled>Undo</button>
+                    <p id="nonogramStatus" role="status" aria-atomic="true"></p>
+                    <p id="nonogramInstructions">Choose a tool, then tap a square. Tap again to clear it. Right-click also marks empty. Keyboard: arrow keys to focus, <kbd>Enter</kbd> or <kbd>Space</kbd> to mark. Matching clues turn teal; empty squares don’t need a cross to finish.</p>
+                </div>
+            </div>
+        </div>
+
         <div id="worldclock" class="section">
             <div class="game-container">
                 <h2>World Clock</h2>
@@ -316,6 +432,9 @@
     <script src="worldclock.js"></script>
     <script src="pixelart.js"></script>
     <script src="qlocktwo.js"></script>
+    <script src="puzzles.js"></script>
+    <script src="js/puzzle-engines.js"></script>
+    <script src="js/extra-games.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

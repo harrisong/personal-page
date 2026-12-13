@@ -73,6 +73,62 @@
 .playground-page .analog-clock h3 { margin: 0 0 5px; font-size: 17px; }
 .analog-clock p { color: var(--muted); font-family: var(--mono); font-size: 12px; }
 
+/* 2048 and Snake share compact stats and touch-friendly direction controls. */
+.playground-page .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.game-stats { display: flex; justify-content: center; gap: 12px; margin: 20px auto; }
+.game-stats > div { min-width: 90px; padding: 9px 19px; border: 1px solid #d8e0d1; border-radius: 7px; background: #f3f5ed; }
+.game-stats dt { font: 9px var(--mono); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.game-stats dd { margin-top: 3px; font-size: 24px; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.merge-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); width: min(420px, 100%); aspect-ratio: 1; margin: 22px auto; padding: 10px; gap: 8px; border-radius: 12px; background: #cedbc6; touch-action: none; }
+.merge-tile { display: grid; place-items: center; position: relative; min-width: 0; border-radius: 6px; background: #dfe7d7; color: var(--ink); font-size: clamp(21px, 6vw, 36px); font-weight: 750; font-variant-numeric: tabular-nums; user-select: none; }
+.merge-tile.long-number { font-size: clamp(16px, 4.4vw, 26px); letter-spacing: -1px; }
+.merge-tile[data-value='2'] { background: #f5f3e2; }
+.merge-tile[data-value='4'] { background: #dce9cc; }
+.merge-tile[data-value='8'] { background: #afcead; }
+.merge-tile[data-value='16'] { background: #8cb797; }
+.merge-tile[data-value='32'] { background: #477d63; color: #fffefa; }
+.merge-tile[data-value='64'] { background: #2d6252; color: #fffefa; }
+.merge-tile[data-value='128'] { background: #ac6732; color: #fffefa; }
+.merge-tile[data-value='256'] { background: #a4522f; color: #fffefa; }
+.merge-tile[data-value='512'] { background: #843c2b; color: #fffefa; }
+.merge-tile[data-value='1024'] { background: #223a3f; color: #fffefa; }
+.merge-tile[data-value='2048'] { background: #e8b76d; color: #183b3a; }
+.merge-tile[data-value='high'] { background: #183b3a; color: #fffefa; }
+.direction-pad { display: grid; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(2, 44px); gap: 6px; width: max-content; margin: 20px auto 0; }
+.playground-page .game-container .direction-pad button { min-height: 44px; padding: 0; border-color: #9caf9d; background: #f0f4e7; color: var(--ink); font-size: 20px; touch-action: manipulation; }
+.playground-page .game-container .direction-pad button:hover { background: #dce9d3; }
+.direction-pad [data-direction='up'] { grid-column: 2; grid-row: 1; }
+.direction-pad [data-direction='left'] { grid-column: 1; grid-row: 2; }
+.direction-pad [data-direction='down'] { grid-column: 2; grid-row: 2; }
+.direction-pad [data-direction='right'] { grid-column: 3; grid-row: 2; }
+.playground-page #snakeCanvas { touch-action: none; background: var(--ink); }
+.playground-page :is(#merge, #snake) .game-controls { max-width: 610px; margin-inline: auto; }
+
+/* Logic puzzles use real buttons so touch, keyboard, and screen readers agree. */
+.puzzle-board { display: grid; grid-template-columns: repeat(var(--puzzle-size, 5), minmax(0, 1fr)); gap: 6px; width: min(360px, 100%); margin: 24px auto; padding: 10px; border: 1px solid #c6d2c0; border-radius: 10px; background: #eef2e7; }
+.playground-page .game-container .puzzle-cell { display: grid; place-items: center; min-width: 0; min-height: 0; aspect-ratio: 1; padding: 0; border: 1px solid #9cac9a; background: #fffefa; color: var(--ink); font: 600 clamp(19px, 5vw, 29px) var(--mono); touch-action: manipulation; }
+.playground-page .game-container .puzzle-cell:hover { background: #e1eadb; border-color: var(--teal); }
+.playground-page .game-container .puzzle-cell:focus-visible { position: relative; z-index: 1; outline-offset: 2px; }
+.playground-page .game-container .puzzle-cell[aria-disabled='true'] { cursor: default; }
+.playground-page .game-container .sliding-board .puzzle-cell.is-correct { background: #dbe8d6; border-color: #88a181; }
+.playground-page .game-container .sliding-board .puzzle-cell.is-empty { background: transparent; border: 1px dashed #a8b5a7; }
+.playground-page .game-container .lightsout-board .puzzle-cell { background: var(--ink); border-color: #345a54; color: #b3c9bc; }
+.playground-page .game-container .lightsout-board .puzzle-cell.is-on { background: #efc77b; border-color: #b88636; color: #513a17; }
+.playground-page .game-container .lightsout-board .puzzle-cell:hover { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.playground-page .game-container .puzzle-cell.is-hint { outline: 3px dashed var(--accent); outline-offset: 1px; }
+.puzzle-tools { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.playground-page .game-container .puzzle-tools button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: white; }
+.puzzle-viewport { max-width: 100%; overflow-x: auto; padding: 5px; }
+.nonogram-board { grid-template-columns: 54px repeat(5, minmax(32px, 1fr)); grid-template-rows: 62px repeat(5, minmax(32px, 1fr)); gap: 3px; min-width: 248px; padding: 6px; }
+.nonogram-clue { display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 3px; color: var(--muted); font: 600 13px var(--mono); }
+.nonogram-clue.column-clue { flex-direction: column; justify-content: flex-end; padding-bottom: 9px; gap: 3px; }
+.nonogram-clue.row-clue { justify-content: flex-end; padding-right: 9px; }
+.nonogram-clue.is-complete { background: #dbe8d6; color: var(--teal); }
+.nonogram-corner { display: grid; place-items: center; color: var(--muted); font: 11px var(--mono); }
+.playground-page .game-container .nonogram-board .puzzle-cell { border-radius: 3px; }
+.playground-page .game-container .nonogram-board .puzzle-cell.is-filled { background: var(--teal); border-color: var(--teal); color: #fffefa; }
+.playground-page .game-container .nonogram-board .puzzle-cell.is-crossed { color: var(--muted); background: #f4f6ef; }
+
 /* Earth Clock: a quiet observatory with live, time-zone-aware city readouts. */
 .earth-dashboard { overflow: hidden; border: 1px solid #2a4650; border-radius: 12px; background: #0d242e; color: #f1f4e9; text-align: left; }
 .earth-dashboard-header, .earth-dashboard-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 21px 27px; }

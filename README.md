@@ -17,7 +17,9 @@ Open <http://localhost:8080>. No install or build step is required.
 - `assets/` — optimized versions of the original `avatar.png`, self-hosted Manrope font and license, favicon, and social preview.
 - `js/site.js` — current copyright year and the client-side GitHub feed.
 - `js/canvas-surface.js` — high-density 2D canvas rendering, resize redraws, and logical pointer coordinates for the playground. Games use `surface.width` / `surface.height` for their coordinate system; the canvas bitmap dimensions are physical screen pixels.
+- `js/puzzle-engines.js`, `js/extra-games.js` — 2048 and Snake rules, rendering, keyboard/swipe controls, and optional local best scores. 2048 supports undo and continued play past 2048; Snake has three speeds and pauses when the page is hidden or another experiment is selected. Direct links: `playground.html#merge` and `#snake`.
 - `playground.html`, `css/playground.css`, `app.js`, and the root experiment scripts — the original interactive games, clocks, and visualizers.
+- `puzzles.js` — Sliding Tiles (3 × 3 / 4 × 4), Lights Out (3 × 3 / 5 × 5), and six 5 × 5 Nonograms. All three use DOM buttons with arrow-key navigation, Enter/Space activation, undo, and restart. Sliding Tiles and Lights Out generate solvable boards; Lights Out also offers hints. Nonogram has a touch-friendly fill/mark-empty tool and optional right-click marking. Direct links: `playground.html#sliding`, `#lightsout`, and `#nonogram`.
 
 The primary contact button and footer link to [Cheuk Ming Ng’s LinkedIn profile](https://www.linkedin.com/in/cheuk-ming-ng-85958542/). To add a résumé, place the document in the repository and link to it from the contact section.
 
@@ -38,6 +40,12 @@ The site deploys directly to GitHub Pages as static files. The API request is un
 GitHub Pages serves the root of `master`. Push updates to `master` to publish at [harrisonng.dev](https://harrisonng.dev/). `.nojekyll` keeps deployment as plain static files, and `CNAME` sets the custom domain. All local asset paths are relative, so a project-path preview also works.
 
 ## Browser checks
+
+Run the dependency-free 2048 and Snake rule checks with Node.js 18 or newer:
+
+```sh
+node --test tests/puzzle-engines.test.cjs
+```
 
 Verify desktop and mobile layouts, keyboard navigation, in-page anchors, project links, and the playground selector. The homepage supports reduced-motion preferences and remains usable with JavaScript disabled. The Earth Clock experiment uses Three.js from a CDN and needs WebGL.
 

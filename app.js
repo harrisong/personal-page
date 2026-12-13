@@ -16,6 +16,7 @@ function showSection(sectionId, updateHistory = true) {
     document.title = `${selected.querySelector('h2').textContent} — Cheuk Ming Ng’s Playground`;
     CanvasSurface.refreshAll();
     earthClock.setActive(selected.id === 'earth');
+    extraGames.setActive(selected.id);
 
     if (selected.id !== 'pong') {
         pongGame.isPlaying = false;
@@ -111,6 +112,11 @@ document.addEventListener('DOMContentLoaded', () => {
     binaryGame.init();
     connect4Game.init();
     pixelArtGame.init();
+    slidingGame.init();
+    lightsoutGame.init();
+    nonogramGame.init();
+    extraGames.init();
+    document.getElementById('experiment-count').textContent = document.getElementById('experiment-select').options.length;
 
     // A direct link opens its experiment; unknown fragments use the maze.
     showSection(location.hash.slice(1), false);
