@@ -128,6 +128,8 @@ h3 { margin-top: 10px; font-size: 19px; font-weight: 700; line-height: 1.4; lett
 .project-links a { display: inline-flex; gap: 12px; align-items: center; min-height: 44px; font-size: 12px; font-weight: 700; }
 .project-links a:hover { color: var(--accent); }
 .project-links a span { font-size: 15px; }
+.project-links .project-launch { min-height: 38px; gap: 8px; padding: 0 12px; border-radius: 5px; background: var(--ink); color: #fffefa; white-space: nowrap; }
+.project-links .project-launch:hover { background: var(--accent); color: #fffefa; }
 .project-note { font-size: 9px; color: var(--muted); }
 
 /* Recent projects keep the same engineering emphasis in a compact format. */
@@ -138,6 +140,7 @@ h3 { margin-top: 10px; font-size: 19px; font-weight: 700; line-height: 1.4; lett
 .recent-card { display: flex; align-items: flex-start; gap: 22px; padding: 25px 23px 0; border: 1px solid var(--line); border-radius: 8px; background: #fffefa; transition: border-color .2s, box-shadow .2s; }
 .recent-card:hover, .recent-card:focus-within { border-color: #9daea4; box-shadow: 0 6px 20px #183b3a08; }
 .recent-icon { display: grid; place-items: center; flex-shrink: 0; width: 80px; height: 86px; border-radius: 7px; }
+.recent-icon img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .recent-icon svg { width: 53px; height: 53px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .icon-after-dark { background: #183b3a; color: #d6e5cf; }
 .icon-after-dark .icon-accent, .icon-after-dark .icon-star { stroke: #eab774; }
@@ -153,8 +156,10 @@ h3 { margin-top: 10px; font-size: 19px; font-weight: 700; line-height: 1.4; lett
 .recent-content .project-links { flex-wrap: wrap; column-gap: 12px; row-gap: 0; }
 .feed-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 20px; overflow-anchor: none; }
 .feed-progress { color: var(--muted); font-size: 11px; }
-.feed-more { border-color: var(--line); background: transparent; color: var(--ink); cursor: pointer; }
-.feed-more:hover { background: #eef0e5; }
+.feed-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.feed-more, .feed-refresh { border-color: var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.feed-more:hover, .feed-refresh:hover { background: #eef0e5; }
+.feed-refresh:disabled { cursor: wait; opacity: .6; }
 .feed-controls[hidden], .feed-more[hidden] { display: none; }
 
 .playground-link { display: flex; align-items: center; gap: 16px; margin-top: 21px; padding: 18px 22px; border: 1px dashed #cbd0c1; border-radius: 6px; font-size: 12px; transition: background .2s; }

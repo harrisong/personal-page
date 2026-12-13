@@ -11,11 +11,11 @@ document.querySelectorAll('[data-year]').forEach(element => {
     const controls = document.getElementById('github-project-controls');
     const progress = document.getElementById('github-project-progress');
     const moreButton = document.getElementById('github-project-more');
-    if (!grid || !template || !status || !controls || !progress || !moreButton) return;
+    const refreshButton = document.getElementById('github-project-refresh');
+    if (!grid || !template || !status || !controls || !progress || !moreButton || !refreshButton) return;
 
     const user = grid.dataset.githubUser;
     const batchSize = 6;
-    const cacheDuration = 15 * 60 * 1000;
     // Version 2 caches the full eligible list, rather than one display batch.
     const cacheKey = `github-projects:v2:${user}`;
     const excluded = new Set(['personal-page', ...Array.from(
@@ -25,11 +25,22 @@ document.querySelectorAll('[data-year]').forEach(element => {
     const curatedCards = new Map(Array.from(grid.children, card => [
         card.dataset.repository.toLowerCase(), card.cloneNode(true)
     ]));
+    const projectIcons = new Set([
+        'threads-followers', 'ignition-clone', 'crary-bear', 'line-dog-game',
+        'stepmania-songs-importer', 'learngo', 'tldr-whatsapp-photos-articles',
+        'connect-four', 'crispapple'
+    ]);
+    // Verified browser demos also work with repository metadata cached before deployment.
+    const playableProjects = new Set([
+        'stepmania-browser', 'crary-bear', 'line-dog-game', 'ignition-clone', 'connect-four'
+    ]);
     const dateFormatter = new Intl.DateTimeFormat('en', {
         month: 'short', year: 'numeric', timeZone: 'UTC'
     });
     let projects = [];
     let visibleCount = 0;
+    let isLoading = false;
+    let refreshFailed = false;
 
     function selectProjects(repositories) {
         if (!Array.isArray(repositories)) return [];
@@ -50,13 +61,46 @@ document.querySelectorAll('[data-year]').forEach(element => {
         }).sort((a, b) => Date.parse(b.pushed_at) - Date.parse(a.pushed_at));
     }
 
+    function projectLaunchUrl(repo) {
+        if (typeof repo.homepage === 'string' && repo.homepage.trim()) {
+            try {
+                const url = new URL(repo.homepage);
+                if (['https:', 'http:'].includes(url.protocol) && !url.username && !url.password &&
+                    !['github.com', 'www.github.com', 'api.github.com'].includes(url.hostname)) {
+                    return url.href;
+                }
+            } catch {
+                // Invalid homepage metadata can still fall back to a GitHub Pages demo.
+            }
+        }
+        if (repo.has_pages === true || playableProjects.has(repo.name.toLowerCase())) {
+            const site = `${user.toLowerCase()}.github.io`;
+            const path = repo.name.toLowerCase() === site ? '' : `${encodeURIComponent(repo.name)}/`;
+            return `https://${site}/${path}`;
+        }
+        return null;
+    }
+
     function createCard(repo) {
         const curated = curatedCards.get(repo.name.toLowerCase());
         const card = (curated || template.content.firstElementChild).cloneNode(true);
         const title = card.querySelector('h3');
-        const link = card.querySelector('.project-links a');
+        const link = card.querySelector('[data-project-source]');
         card.dataset.repository = repo.name;
         if (!curated) title.textContent = repo.name;
+
+        if (projectIcons.has(repo.name.toLowerCase())) {
+            const icon = card.querySelector('.recent-icon');
+            const image = document.createElement('img');
+            image.src = `assets/project-icons/${repo.name.toLowerCase()}.svg`;
+            image.alt = '';
+            image.width = 80;
+            image.height = 86;
+            image.loading = 'lazy';
+            image.decoding = 'async';
+            icon.className = 'recent-icon';
+            icon.replaceChildren(image);
+        }
 
         // API content is always text; repository links use a fixed GitHub origin.
         const description = typeof repo.description === 'string' && repo.description.trim()
@@ -66,6 +110,31 @@ document.querySelectorAll('[data-year]').forEach(element => {
             ? `${description.slice(0, 237).trimEnd()}…` : description;
         link.href = `https://github.com/${encodeURIComponent(user)}/${encodeURIComponent(repo.name)}`;
         link.setAttribute('aria-label', `View ${title.textContent} source`);
+
+        const launchUrl = projectLaunchUrl(repo);
+        if (launchUrl) {
+            const launch = card.querySelector('[data-project-launch]') || document.createElement('a');
+            const label = playableProjects.has(repo.name.toLowerCase()) ? 'Play now' : 'Launch project';
+            launch.dataset.projectLaunch = '';
+            launch.className = 'project-launch';
+            launch.href = launchUrl;
+            launch.target = '_blank';
+            launch.rel = 'noopener noreferrer';
+            launch.textContent = `${label} `;
+            launch.setAttribute('aria-label', `${label}: ${title.textContent} (opens in a new tab)`);
+            const arrow = document.createElement('span');
+            arrow.textContent = '↗';
+            arrow.setAttribute('aria-hidden', 'true');
+            launch.append(arrow);
+            link.after(launch);
+
+            if (repo.name.toLowerCase() === 'ignition-clone') {
+                const note = document.createElement('p');
+                note.className = 'recent-detail';
+                note.textContent = 'Browser demo: solo races and local split-screen co-op.';
+                card.querySelector('[data-project-description]').after(note);
+            }
+        }
 
         if (!curated) {
             const tags = card.querySelector('.tags');
@@ -88,6 +157,26 @@ document.querySelectorAll('[data-year]').forEach(element => {
         return card;
     }
 
+    function updateFeedControls() {
+        const hasMore = visibleCount < projects.length;
+        controls.hidden = false;
+        moreButton.hidden = !hasMore;
+        refreshButton.disabled = isLoading;
+        progress.textContent = !projects.length ? '' : hasMore
+            ? `${projects.length - visibleCount} more projects to explore.`
+            : 'All recent projects loaded.';
+        if (isLoading) {
+            status.textContent = 'Checking GitHub for the latest projects…';
+        } else if (refreshFailed) {
+            status.textContent = projects.length
+                ? 'Couldn’t refresh GitHub. Showing saved projects. Try refreshing again.'
+                : 'Couldn’t load GitHub. Showing selected projects. Try refreshing again.';
+        } else {
+            const activity = grid.dataset.feedState === 'live' ? 'Latest' : 'Saved';
+            status.textContent = `${activity} GitHub activity · ${visibleCount} of ${projects.length} projects`;
+        }
+    }
+
     function appendProjects(count = batchSize, moveFocus = false) {
         if (visibleCount >= projects.length) return;
         const fragment = document.createDocumentFragment();
@@ -99,14 +188,7 @@ document.querySelectorAll('[data-year]').forEach(element => {
         grid.append(fragment);
         visibleCount = nextCount;
 
-        const hasMore = visibleCount < projects.length;
-        controls.hidden = false;
-        moreButton.hidden = !hasMore;
-        progress.textContent = hasMore
-            ? `${projects.length - visibleCount} more projects to explore.`
-            : 'All recent projects loaded.';
-        const activity = grid.dataset.feedState === 'live' ? 'Latest' : 'Recent';
-        status.textContent = `${activity} GitHub activity · ${visibleCount} of ${projects.length} projects`;
+        updateFeedControls();
         if (moveFocus) firstNewCard.querySelector('a').focus({ preventScroll: true });
     }
 
@@ -117,6 +199,8 @@ document.querySelectorAll('[data-year]').forEach(element => {
         // A background cache refresh keeps the reader's expanded list and focus.
         const focusedRepository = grid.contains(document.activeElement)
             ? document.activeElement.closest('[data-repository]')?.dataset.repository : null;
+        const focusedAction = document.activeElement.matches('[data-project-launch]')
+            ? '[data-project-launch]' : '[data-project-source]';
         const count = Math.max(visibleCount, batchSize);
         projects = selected;
         visibleCount = 0;
@@ -125,27 +209,32 @@ document.querySelectorAll('[data-year]').forEach(element => {
         appendProjects(count);
         if (focusedRepository) {
             Array.from(grid.children).find(card => card.dataset.repository === focusedRepository)
-                ?.querySelector('a').focus({ preventScroll: true });
+                ?.querySelector(focusedAction)?.focus({ preventScroll: true });
         }
         return true;
     }
 
     async function loadProjects() {
-        let hasCache = false;
-        try {
-            const cached = JSON.parse(localStorage.getItem(cacheKey));
-            if (cached && Number.isFinite(cached.savedAt)) {
-                hasCache = renderProjects(cached.repositories, 'cached');
-                const age = Date.now() - cached.savedAt;
-                if (hasCache && age >= 0 && age < cacheDuration) return;
+        if (isLoading) return;
+        isLoading = true;
+        refreshFailed = false;
+
+        // Cached cards make the feed immediate, but never skip the live check.
+        if (!projects.length) {
+            try {
+                const cached = JSON.parse(localStorage.getItem(cacheKey));
+                if (cached && Number.isFinite(cached.savedAt)) {
+                    renderProjects(cached.repositories, 'cached');
+                }
+            } catch {
+                // Storage may be disabled or contain outdated data; fetching still works.
             }
-        } catch {
-            // Storage may be disabled or contain outdated data; fetching still works.
         }
 
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 8000);
-        if (!hasCache) grid.dataset.feedState = 'loading';
+        if (!projects.length) grid.dataset.feedState = 'loading';
+        updateFeedControls();
 
         try {
             const response = await fetch(
@@ -153,6 +242,7 @@ document.querySelectorAll('[data-year]').forEach(element => {
                 {
                     headers: { Accept: 'application/vnd.github+json' },
                     credentials: 'omit',
+                    cache: 'no-cache',
                     signal: controller.signal
                 }
             );
@@ -167,24 +257,18 @@ document.querySelectorAll('[data-year]').forEach(element => {
             }
         } catch {
             // Rate limits, offline visits, and timeouts retain useful project cards.
-            grid.dataset.feedState = hasCache ? 'cached' : 'fallback';
+            grid.dataset.feedState = projects.length ? 'cached' : 'fallback';
+            refreshFailed = true;
         } finally {
             clearTimeout(timeout);
+            isLoading = false;
+            updateFeedControls();
         }
     }
 
     moreButton.addEventListener('click', () => appendProjects(batchSize, true));
+    refreshButton.addEventListener('click', loadProjects);
 
-    // Fetch only when the reader approaches the feed. Older browsers can use
-    // the same load-more button after an immediate initial fetch.
-    if ('IntersectionObserver' in window) {
-        const startObserver = new IntersectionObserver(entries => {
-            if (!entries.some(entry => entry.isIntersecting)) return;
-            startObserver.disconnect();
-            loadProjects();
-        }, { rootMargin: '0px 0px 400px 0px' });
-        startObserver.observe(grid);
-    } else {
-        loadProjects();
-    }
+    // Refresh on every visit so the latest projects are ready before scrolling.
+    loadProjects();
 })();

@@ -18,8 +18,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css">
-    <script src="js/site.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=20261213-projects">
+    <script src="js/site.js?v=20261213-projects" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -101,8 +101,8 @@
                         <p class="project-detail">Browser-specific audio, input, and rendering backends, with a single-threaded game loop.</p>
                         <ul class="tags" aria-label="Technologies"><li>C++</li><li>WebAssembly</li><li>Emscripten</li></ul>
                         <div class="project-links">
-                            <a href="https://github.com/harrisong/stepmania-browser" target="_blank" rel="noopener noreferrer" aria-label="View StepMania browser port source">View source <span aria-hidden="true">↗</span></a>
-                            <a href="https://harrisong.github.io/stepmania-browser/" target="_blank" rel="noopener noreferrer" aria-label="Play StepMania in the browser">Play it <span aria-hidden="true">↗</span></a>
+                            <a data-project-source href="https://github.com/harrisong/stepmania-browser" target="_blank" rel="noopener noreferrer" aria-label="View StepMania browser port source">View source <span aria-hidden="true">↗</span></a>
+                            <a class="project-launch" data-project-launch href="https://harrisong.github.io/stepmania-browser/" target="_blank" rel="noopener noreferrer" aria-label="Play StepMania in the browser (opens in a new tab)">Play now <span aria-hidden="true">↗</span></a>
                         </div>
                     </div>
                 </article>
@@ -163,13 +163,8 @@
             </div>
             <div class="recent-grid" id="github-projects" aria-labelledby="recent-builds-label" data-github-user="harrisong" data-feed-state="static">
                 <article class="recent-card" data-repository="crary-bear">
-                    <div class="recent-icon icon-after-dark" aria-hidden="true">
-                        <svg viewBox="0 0 64 64" fill="none">
-                            <path d="M15 21 32 11l17 10v22L32 53 15 43V21Z"/>
-                            <path d="m15 21 17 10 17-10M32 31v22"/>
-                            <path class="icon-accent" d="m24 16 17 10v11"/>
-                            <path class="icon-star" d="M50 6v8m-4-4h8M9 47v8m-4-4h8"/>
-                        </svg>
+                    <div class="recent-icon" aria-hidden="true">
+                        <img src="assets/project-icons/crary-bear.svg" width="80" height="86" alt="" loading="lazy" decoding="async">
                     </div>
                     <div class="recent-content">
                         <p class="project-category">3D / LOCAL CO-OP</p>
@@ -178,23 +173,16 @@
                         <p class="recent-detail">A testable combat simulation, GPU-skinned characters, and adaptive graphics.</p>
                         <ul class="tags" aria-label="Technologies"><li>Three.js</li><li>WebGL</li><li>Web Audio</li></ul>
                         <div class="project-links">
-                            <a href="https://github.com/harrisong/crary-bear" target="_blank" rel="noopener noreferrer" aria-label="View Crary Bear: After Dark source">View source <span aria-hidden="true">↗</span></a>
+                            <a data-project-source href="https://github.com/harrisong/crary-bear" target="_blank" rel="noopener noreferrer" aria-label="View Crary Bear: After Dark source">View source <span aria-hidden="true">↗</span></a>
+                            <a class="project-launch" data-project-launch href="https://harrisong.github.io/crary-bear/" target="_blank" rel="noopener noreferrer" aria-label="Play Crary Bear: After Dark (opens in a new tab)">Play now <span aria-hidden="true">↗</span></a>
                             <span class="project-note">Playable vertical slice</span>
                         </div>
                     </div>
                 </article>
 
                 <article class="recent-card" data-repository="line-dog-game">
-                    <div class="recent-icon icon-together" aria-hidden="true">
-                        <svg viewBox="0 0 64 64" fill="none">
-                            <path d="M32 19s-9-5-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 11-9 11Z"/>
-                            <path d="m9 45 7-8a5 5 0 0 1 8 0l7 8c4 6-3 10-7 7a7 7 0 0 0-8 0c-4 3-11-1-7-7Z"/>
-                            <ellipse cx="11" cy="30" rx="3" ry="5" transform="rotate(-20 11 30)"/>
-                            <ellipse cx="25" cy="29" rx="3" ry="5" transform="rotate(20 25 29)"/>
-                            <path class="icon-accent" d="m35 48 6-7a5 5 0 0 1 8 0l6 7c4 6-2 10-6 7a7 7 0 0 0-8 0c-4 3-10-1-6-7Z"/>
-                            <ellipse class="icon-accent" cx="39" cy="33" rx="3" ry="5" transform="rotate(-20 39 33)"/>
-                            <ellipse class="icon-accent" cx="53" cy="34" rx="3" ry="5" transform="rotate(20 53 34)"/>
-                        </svg>
+                    <div class="recent-icon" aria-hidden="true">
+                        <img src="assets/project-icons/line-dog-game.svg" width="80" height="86" alt="" loading="lazy" decoding="async">
                     </div>
                     <div class="recent-content">
                         <p class="project-category">CANVAS / CO-OP PUZZLES</p>
@@ -203,7 +191,8 @@
                         <p class="recent-detail">A standalone puzzle engine, Canvas rendering, and simultaneous keyboard and touch input.</p>
                         <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Canvas</li><li>Touch input</li></ul>
                         <div class="project-links">
-                            <a href="https://github.com/harrisong/line-dog-game" target="_blank" rel="noopener noreferrer" aria-label="View Better Together source">View source <span aria-hidden="true">↗</span></a>
+                            <a data-project-source href="https://github.com/harrisong/line-dog-game" target="_blank" rel="noopener noreferrer" aria-label="View Better Together source">View source <span aria-hidden="true">↗</span></a>
+                            <a class="project-launch" data-project-launch href="https://harrisong.github.io/line-dog-game/" target="_blank" rel="noopener noreferrer" aria-label="Play Better Together (opens in a new tab)">Play now <span aria-hidden="true">↗</span></a>
                             <span class="project-note">Local two-player</span>
                         </div>
                     </div>
@@ -212,7 +201,10 @@
 
             <div class="feed-controls" id="github-project-controls" hidden>
                 <p class="feed-progress" id="github-project-progress"></p>
-                <button class="button feed-more" id="github-project-more" type="button" aria-controls="github-projects">Load more projects <span aria-hidden="true">↓</span></button>
+                <div class="feed-actions">
+                    <button class="button feed-refresh" id="github-project-refresh" type="button" aria-controls="github-projects">Refresh projects <span aria-hidden="true">↻</span></button>
+                    <button class="button feed-more" id="github-project-more" type="button" aria-controls="github-projects" hidden>Load more projects <span aria-hidden="true">↓</span></button>
+                </div>
             </div>
 
             <template id="github-project-template">
@@ -229,7 +221,7 @@
                         <p data-project-description></p>
                         <ul class="tags" aria-label="Technologies and topics"></ul>
                         <div class="project-links">
-                            <a target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+                            <a data-project-source target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
                             <span class="project-note"></span>
                         </div>
                     </div>
