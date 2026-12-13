@@ -13,6 +13,7 @@ Open <http://localhost:8080>. No install or build step is required.
 ## Editing
 
 - `index.html` — introduction, selected projects, recent builds, about, and LinkedIn contact link. Project summaries are based on the linked public repositories; the StepMania project is a port of the upstream engine. The Recent Builds cards are also the static fallback, and a `<template>` provides the layout for newly discovered projects.
+- **Incident Graph** leads Selected Work at `#incident-graph`, with links to [the public source](https://github.com/harrisong/incident-graph) and [the benchmark dashboard](https://harrisong.github.io/incident-graph/). The feature describes its 12 deterministic fault/control scenarios and 85 recorded baseline runs, explicitly distinguishing them from LLM performance claims. Its `data-repository` excludes it from the automatic Recent Builds feed.
 - `style.css` — responsive portfolio styles and shared page framing.
 - `assets/` — optimized versions of the original `avatar.png`, self-hosted Manrope font and license, favicon, and social preview.
 - `assets/project-icons/` — self-contained SVG icons for known Recent Builds projects, using the portfolio’s teal, sage, and terracotta palette. Filenames match lowercase repository names; add the name to `projectIcons` in `js/site.js` to use a new icon. Unrecognized projects use the generic code icon.

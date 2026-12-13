@@ -132,6 +132,16 @@ h3 { margin-top: 10px; font-size: 19px; font-weight: 700; line-height: 1.4; lett
 .project-links .project-launch:hover { background: var(--accent); color: #fffefa; }
 .project-note { font-size: 9px; color: var(--muted); }
 
+/* The reliability benchmark leads selected work with an evidence-first illustration. */
+.project-feature { grid-column: 1 / -1; display: grid; grid-template-columns: .9fr 1.1fr; }
+.project-feature .project-visual { display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 335px; border-bottom: 0; border-right: 1px solid var(--line); }
+.project-feature .project-body { padding-top: 28px; }
+.project-feature h3 { font-size: 27px; }
+.project-feature .project-links { flex-wrap: wrap; }
+.visual-incident { background-color: #183b3a; background-image: radial-gradient(#afc3b51c 1px, transparent 1px); background-size: 18px 18px; color: #c1d5c7; }
+.incident-topology { width: 100%; max-width: 460px; align-self: center; padding-inline: 16px; font-family: var(--mono); }
+.incident-visual-note { padding: 15px 18px 0; text-align: center; color: #c1d5c7; font-size: 11px; }
+
 /* Recent projects keep the same engineering emphasis in a compact format. */
 .recent-heading { display: flex; align-items: center; gap: 16px; margin-block: 34px 16px; }
 .recent-heading .eyebrow { color: var(--accent); }
@@ -301,6 +311,9 @@ h3 { margin-top: 10px; font-size: 19px; font-weight: 700; line-height: 1.4; lett
 @media (max-width: 500px) {
     .project-card { display: flex; }
     .project-visual { height: 190px; min-height: 190px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .project-feature .project-visual { height: 250px; min-height: 250px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .incident-topology { margin-top: 20px; }
+    .incident-visual-note { padding-top: 5px; font-size: 10px; }
     .project-body { padding-inline: 23px; }
     .rhythm-arrows { margin-top: 29px; }
     .rhythm-arrows span { width: 49px; height: 49px; }
