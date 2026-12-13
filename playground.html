@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playground — Cheuk Ming Ng</title>
+    <meta name="description" content="A collection of interactive algorithms, games, and visual experiments by Cheuk Ming Ng.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/playground.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="playground-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header shell">
+        <a class="brand" href="./" aria-label="Cheuk Ming Ng, home"><span class="monogram" aria-hidden="true">cmn<span>.</span></span><span>Cheuk Ming Ng</span></a>
+        <a class="text-link" href="./">Back to portfolio <span aria-hidden="true">↗</span></a>
+    </header>
+    <main id="main" class="shell" tabindex="-1">
+        <div class="playground-intro">
+            <p class="eyebrow">THE PLAYGROUND</p>
+            <h1>Curiosity, in code.</h1>
+            <p>Small experiments in algorithms, games, and visual thinking.</p>
+            <label for="experiment-select">Pick an experiment</label>
+            <select id="experiment-select" onchange="showSection(this.value)">
+                <option value="maze">Maze Solver</option>
+                <option value="sudoku">Sudoku Solver</option>
+                <option value="trie">Trie Search</option>
+                <option value="binary">Binary Search</option>
+                <option value="pong">Pong Game</option>
+                <option value="connect4">Connect 4</option>
+                <option value="minesweeper">Minesweeper</option>
+                <option value="worldclock">World Clock</option>
+                <option value="clock">Word Clock</option>
+                <option value="qlocktwo">QLOCKTWO</option>
+                <option value="earth">Earth Clock</option>
+                <option value="pixelart">Pixel Art</option>
+            </select>
+            <noscript><p>These interactive experiments need JavaScript. <a href="./">Return to the portfolio</a>.</p></noscript>
+        </div>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <div id="pong" class="section">
+            <div class="game-container">
+                <h2>Pong Game</h2>
+                <canvas id="pongCanvas" width="800" height="400"></canvas>
+                <div class="game-controls">
+                    <button onclick="startPong()">Start Game</button>
+                    <button onclick="resetPong()">Reset</button>
+                    <p id="pongScore">Score: Player 1: 0 - Player 2: 0</p>
+                    <p>Player 1: W/S keys | Player 2: Arrow Up/Down</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="maze" class="section">
+            <div class="game-container">
+                <h2>Maze Solver</h2>
+                <div class="algorithm-selector">
+                    <label for="algorithmSelect">Algorithm:</label>
+                    <select id="algorithmSelect">
+                        <option value="bfs">BFS (Breadth-First Search)</option>
+                        <option value="bfs-parallel">BFS Parallelized</option>
+                        <option value="dfs">DFS (Depth-First Search)</option>
+                        <option value="dfs-parallel">DFS Parallelized</option>
+                        <option value="dijkstra">Dijkstra</option>
+                        <option value="astar">A* (A-Star)</option>
+                    </select>
+                </div>
+                <canvas id="mazeCanvas" width="400" height="400"></canvas>
+                <div class="game-controls">
+                    <button onclick="generateMaze()">Generate Maze</button>
+                    <button onclick="solveMaze()" id="solveBtn" disabled>Solve Maze</button>
+                    <button onclick="resetMaze()">Reset</button>
+                    <p id="mazeStatus"></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="sudoku" class="section">
+            <div class="game-container">
+                <h2>Sudoku Solver</h2>
+                <canvas id="sudokuCanvas" width="450" height="450"></canvas>
+                <div class="game-controls">
+                    <button onclick="generateSudoku()">Generate Puzzle</button>
+                    <button onclick="solveSudoku()" id="solveSudokuBtn" disabled>Solve Sudoku</button>
+                    <button onclick="resetSudoku()">Reset</button>
+                    <p id="sudokuStatus"></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="trie" class="section">
+            <div class="game-container">
+                <h2>Trie Search</h2>
+                <div class="trie-input">
+                    <input type="text" id="searchInput" aria-label="Search words" placeholder="Type to search..." oninput="searchTrie()">
+                    <button onclick="addWord()">Add Word</button>
+                    <input type="text" id="newWordInput" aria-label="Word to add" placeholder="Enter word to add">
+                </div>
+                <canvas id="trieCanvas" width="800" height="400"></canvas>
+                <div class="search-results">
+                    <p id="searchResults"></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="binary" class="section">
+            <div class="game-container">
+                <h2>Binary Search Game</h2>
+                <div class="binary-visualization">
+                    <div class="search-range">
+                        <div class="range-bar">
+                            <div class="range-fill" id="rangeFill"></div>
+                            <div class="range-marker left" id="leftMarker">1</div>
+                            <div class="range-marker guess" id="guessMarker">50</div>
+                            <div class="range-marker right" id="rightMarker">100</div>
+                        </div>
+                    </div>
+                    <div class="binary-info">
+                        <p>Guess a number between <span id="currentMin">1</span> and <span id="currentMax">100</span></p>
+                        <p>Attempts: <span id="attempts">0</span></p>
+                        <p id="feedback"></p>
+                    </div>
+                </div>
+                <div class="game-controls">
+                    <input type="number" id="guessInput" aria-label="Your guess" placeholder="Enter your guess" min="1" max="100">
+                    <button onclick="makeGuess()">Make Guess</button>
+                    <button onclick="startNewGame()">New Game</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="connect4" class="section">
+            <div class="game-container">
+                <h2>Connect 4</h2>
+                <div class="connect4-board" id="connect4Board">
+                    <!-- Board will be generated by JavaScript -->
+                </div>
+                <div class="game-controls">
+                    <button onclick="connect4Game.resetGame()">New Game</button>
+                    <p id="connect4Status">Player 1's turn (Red)</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="minesweeper" class="section">
+            <div class="game-container">
+                <h2>Minesweeper</h2>
+                <div class="minesweeper-controls">
+                    <button onclick="newMinesweeperGame()">New Game</button>
+                    <select id="difficultySelect" aria-label="Minesweeper difficulty" onchange="changeDifficulty()">
+                        <option value="beginner">Beginner (9x9, 10 mines)</option>
+                        <option value="intermediate">Intermediate (16x16, 40 mines)</option>
+                        <option value="expert">Expert (16x30, 99 mines)</option>
+                    </select>
+                    <p>Mines Left: <span id="minesLeft">0</span></p>
+                    <p id="gameStatus">Click to start playing!</p>
+                </div>
+                <canvas id="minesweeperCanvas" width="288" height="288"></canvas>
+                <div class="minesweeper-instructions">
+                    <p><strong>How to Play:</strong></p>
+                    <p>• Left-click to reveal cells</p>
+                    <p>• Right-click to flag/unflag mines</p>
+                    <p>• Numbers show adjacent mines</p>
+                    <p>• Flag all mines to win!</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="worldclock" class="section">
+            <div class="game-container">
+                <h2>World Clock</h2>
+                <div class="world-clock-container">
+                    <div class="analog-clock" id="seattleClock">
+                        <canvas id="seattleCanvas" width="300" height="300"></canvas>
+                        <h3>Seattle</h3>
+                        <p id="seattleDigitalTime"></p>
+                    </div>
+                    <div class="analog-clock" id="hongkongClock">
+                        <canvas id="hongkongCanvas" width="300" height="300"></canvas>
+                        <h3>Hong Kong</h3>
+                        <p id="hongkongDigitalTime"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="clock" class="section">
+            <div class="game-container">
+                <h2>Word Clock</h2>
+                <div class="word-clock" id="wordClock">
+                    <!-- Clock grid will be generated by JavaScript -->
+                </div>
+                <div class="clock-info">
+                    <p id="digitalTime"></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="qlocktwo" class="section">
+            <div class="game-container">
+                <h2>QLOCKTWO</h2>
+                <div class="qlocktwo-grid" id="qlocktwoGrid">
+                    <!-- Grid will be generated by JavaScript -->
+                </div>
+                <div class="clock-info">
+                    <p id="qlocktwoDigitalTime"></p>
+                </div>
+            </div>
+        </div>
+
+        <div id="earth" class="section">
+            <div class="game-container">
+                <h2>Earth Clock</h2>
+                <div class="earth-container">
+                    <canvas id="earthCanvas" width="600" height="600"></canvas>
+                    <div class="location-info">
+                        <div class="location" id="seattleInfo">
+                            <h3>Seattle</h3>
+                            <p id="seattleTime">Loading...</p>
+                        </div>
+                        <div class="location" id="hongkongInfo">
+                            <h3>Hong Kong</h3>
+                            <p id="hongkongTime">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="pixelart" class="section">
+            <div class="game-container">
+                <h2>Pixel Art</h2>
+                <div class="pixelart-controls">
+                    <input type="file" id="imageUpload" aria-label="Upload an image" accept="image/*">
+                    <button id="loadRandomBtn">Load Random Image</button>
+                    <label for="pixelSizeSlider">Pixel Size: <span id="pixelSizeValue">10</span></label>
+                    <input type="range" id="pixelSizeSlider" min="2" max="50" value="10">
+                    <button id="pixelateBtn">Pixelate Image</button>
+                </div>
+                <canvas id="pixelArtCanvas" width="600" height="400"></canvas>
+                <div class="pixelart-instructions">
+                    <p><strong>How to Use:</strong></p>
+                    <p>• Upload an image using the file input or click "Load Random Image" for a sample</p>
+                    <p>• Adjust the pixel size with the slider</p>
+                    <p>• Click "Pixelate Image" to apply the effect</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    </main>
+    <footer class="site-footer shell"><p>Cheuk Ming Ng <span aria-hidden="true">/</span> A little room for experimentation.</p><a href="./">Back to portfolio <span aria-hidden="true">↑</span></a></footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="pong.js"></script>
+    <script src="maze.js"></script>
+    <script src="sudoku.js"></script>
+    <script src="trie.js"></script>
+    <script src="binary-search.js"></script>
+    <script src="connect4.js"></script>
+    <script src="clock.js"></script>
+    <script src="earth.js"></script>
+    <script src="minesweeper.js"></script>
+    <script src="worldclock.js"></script>
+    <script src="pixelart.js"></script>
+    <script src="qlocktwo.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

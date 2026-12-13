@@ -3,290 +3,276 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Harrison Ng - Software Engineer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Bogle:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#f8f7f2">
+    <title>Cheuk Ming Ng — Software Engineer</title>
+    <meta name="description" content="Software engineer focused on distributed systems, backend architecture, and useful software. Explore Cheuk Ming Ng’s selected projects and open-source work.">
+    <link rel="canonical" href="https://harrisonng.dev/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Cheuk Ming Ng — Software Engineer">
+    <meta property="og:description" content="Thoughtful systems. Useful software. Selected projects in backend engineering, cloud platforms, and browser runtimes.">
+    <meta property="og:url" content="https://harrisonng.dev/">
+    <meta property="og:image" content="https://harrisonng.dev/assets/social-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cheuk Ming Ng — Software Engineer. Thoughtful systems. Useful software.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <script src="js/site.js" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Cheuk Ming Ng",
+        "url": "https://harrisonng.dev/",
+        "jobTitle": "Software Engineer",
+        "sameAs": ["https://github.com/harrisong", "https://www.linkedin.com/in/cheuk-ming-ng-85958542/"],
+        "knowsAbout": ["Distributed systems", "Backend development", "Database design", "Cloud platforms"]
+    }
+    </script>
 </head>
-<body>
-    <!-- Abstract Art Background -->
-    <canvas id="abstract-bg"></canvas>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Sidebar -->
-    <div class="sidebar">
-        <img src="avatar.png" alt="Harrison Ng Avatar" class="avatar">
-        <p>Software Engineer specializing in distributed computing and backend development</p>
-        <button class="nav-btn active" onclick="showSection('about', this)" title="About">
-            👤
-        </button>
-        <div class="dropdown">
-            <button class="nav-btn dropdown-btn" onclick="document.querySelector('.dropdown').classList.toggle('show')" title="Games">
-                🎮
-            </button>
-            <div class="dropdown-content">
-                <button class="nav-btn" onclick="showSection('pong', this)">Pong Game</button>
-                <button class="nav-btn" onclick="showSection('maze', this)">Maze Solver</button>
-                <button class="nav-btn" onclick="showSection('sudoku', this)">Sudoku Solver</button>
-                <button class="nav-btn" onclick="showSection('trie', this)">Trie Search</button>
-                <button class="nav-btn" onclick="showSection('binary', this)">Binary Search</button>
-                <button class="nav-btn" onclick="showSection('connect4', this)">Connect 4</button>
-                <button class="nav-btn" onclick="showSection('minesweeper', this)">Minesweeper</button>
-                <button class="nav-btn" onclick="showSection('worldclock', this)">World Clock</button>
-                <button class="nav-btn" onclick="showSection('clock', this)">Word Clock</button>
-                <button class="nav-btn" onclick="showSection('qlocktwo', this)">QLOCKTWO</button>
-                <button class="nav-btn" onclick="showSection('earth', this)">Earth Clock</button>
-                <button class="nav-btn" onclick="showSection('pixelart', this)">Pixel Art</button>
-            </div>
-        </div>
-    </div>
+    <header class="site-header shell">
+        <a class="brand" href="./" aria-label="Cheuk Ming Ng, home">
+            <span class="monogram" aria-hidden="true">cmn<span>.</span></span>
+            <span>Cheuk Ming Ng</span>
+        </a>
+        <nav aria-label="Main navigation">
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a class="nav-contact" href="#connect">Let’s connect <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
 
-    <!-- Main Container -->
-    <div class="container">
-
-        <!-- Content Sections -->
-        <div id="about" class="section active">
-            <div class="about-content">
-                <p>I specialize in distributed systems and backend architecture, building scalable and resilient applications. My expertise includes:</p>
-                <ul>
-                    <li>Distributed Computing</li>
-                    <li>Backend Development</li>
-                    <li>Database Design</li>
-                    <li>System Architecture & Scalability</li>
-                    <li>Cloud Platforms</li>
-                </ul>
-                <div class="contact">
-                    <p><strong>GitHub:</strong> <a href="https://github.com/harrisong" target="_blank">github.com/harrisong</a></p>
+    <main id="main" tabindex="-1">
+        <section class="hero shell" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="small-cross" aria-hidden="true">✳</span> SOFTWARE ENGINEER</p>
+                <h1 id="hero-title">Thoughtful systems.<br><span>Useful software.</span></h1>
+                <p class="hero-description">I’m Cheuk Ming Ng. I build backend systems and explore what’s possible on the web — with a focus on clear architecture, resilience, and the details that matter.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+                    <a class="text-link" href="https://github.com/harrisong" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
                 </div>
+                <p class="availability"><span class="status-dot" aria-hidden="true"></span> Open to engineering opportunities</p>
             </div>
+
+            <figure class="hero-art">
+                <div class="portrait-frame">
+                    <img src="assets/harrison-portrait-800.webp" srcset="assets/harrison-portrait-480.webp 480w, assets/harrison-portrait-800.webp 800w" sizes="(max-width: 700px) 280px, (max-width: 1000px) 34vw, 360px" width="800" height="1200" alt="An illustrated portrait of Cheuk Ming Ng in warm orange and teal." fetchpriority="high">
+                </div>
+                <span class="art-spark" aria-hidden="true">✳</span>
+                <figcaption><span class="caption-line" aria-hidden="true"></span> An engineer. Always a builder.</figcaption>
+            </figure>
+        </section>
+
+        <div class="focus-strip shell" aria-label="Engineering focus">
+            <p class="eyebrow">MY FOCUS</p>
+            <ul>
+                <li>Distributed systems</li>
+                <li>Backend architecture</li>
+                <li>Cloud &amp; data</li>
+            </ul>
         </div>
 
-        <div id="pong" class="section">
-            <div class="game-container">
-                <h2>Pong Game</h2>
-                <canvas id="pongCanvas" width="800" height="400"></canvas>
-                <div class="game-controls">
-                    <button onclick="startPong()">Start Game</button>
-                    <button onclick="resetPong()">Reset</button>
-                    <p id="pongScore">Score: Player 1: 0 - Player 2: 0</p>
-                    <p>Player 1: W/S keys | Player 2: Arrow Up/Down</p>
+        <section class="work-section shell" id="work" aria-labelledby="work-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">01 / SELECTED WORK</p>
+                    <h2 id="work-title">Built to explore. Built to work.</h2>
                 </div>
+                <a class="text-link all-projects" href="https://github.com/harrisong?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories <span aria-hidden="true">↗</span></a>
             </div>
-        </div>
 
-        <div id="maze" class="section">
-            <div class="game-container">
-                <h2>Maze Solver</h2>
-                <div class="algorithm-selector">
-                    <label for="algorithmSelect">Algorithm:</label>
-                    <select id="algorithmSelect">
-                        <option value="bfs">BFS (Breadth-First Search)</option>
-                        <option value="bfs-parallel">BFS Parallelized</option>
-                        <option value="dfs">DFS (Depth-First Search)</option>
-                        <option value="dfs-parallel">DFS Parallelized</option>
-                        <option value="dijkstra">Dijkstra</option>
-                        <option value="astar">A* (A-Star)</option>
-                    </select>
-                </div>
-                <canvas id="mazeCanvas" width="400" height="400"></canvas>
-                <div class="game-controls">
-                    <button onclick="generateMaze()">Generate Maze</button>
-                    <button onclick="solveMaze()" id="solveBtn" disabled>Solve Maze</button>
-                    <button onclick="resetMaze()">Reset</button>
-                    <p id="mazeStatus"></p>
-                </div>
-            </div>
-        </div>
-
-        <div id="sudoku" class="section">
-            <div class="game-container">
-                <h2>Sudoku Solver</h2>
-                <canvas id="sudokuCanvas" width="450" height="450"></canvas>
-                <div class="game-controls">
-                    <button onclick="generateSudoku()">Generate Puzzle</button>
-                    <button onclick="solveSudoku()" id="solveSudokuBtn" disabled>Solve Sudoku</button>
-                    <button onclick="resetSudoku()">Reset</button>
-                    <p id="sudokuStatus"></p>
-                </div>
-            </div>
-        </div>
-
-        <div id="trie" class="section">
-            <div class="game-container">
-                <h2>Trie Search</h2>
-                <div class="trie-input">
-                    <input type="text" id="searchInput" placeholder="Type to search..." oninput="searchTrie()">
-                    <button onclick="addWord()">Add Word</button>
-                    <input type="text" id="newWordInput" placeholder="Enter word to add">
-                </div>
-                <canvas id="trieCanvas" width="800" height="400"></canvas>
-                <div class="search-results">
-                    <p id="searchResults"></p>
-                </div>
-            </div>
-        </div>
-
-        <div id="binary" class="section">
-            <div class="game-container">
-                <h2>Binary Search Game</h2>
-                <div class="binary-visualization">
-                    <div class="search-range">
-                        <div class="range-bar">
-                            <div class="range-fill" id="rangeFill"></div>
-                            <div class="range-marker left" id="leftMarker">1</div>
-                            <div class="range-marker guess" id="guessMarker">50</div>
-                            <div class="range-marker right" id="rightMarker">100</div>
+            <div class="project-grid">
+                <article class="project-card" data-repository="stepmania-browser">
+                    <div class="project-visual visual-runtime" aria-hidden="true">
+                        <div class="visual-label"><span class="visual-dot"></span> NATIVE → WEB</div>
+                        <div class="rhythm-arrows"><span>←</span><span>↓</span><span>↑</span><span>→</span></div>
+                        <div class="runtime-line"><span>C++</span><span class="diagram-line"></span><span>WASM</span><span class="diagram-line"></span><span>WEB</span></div>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-category">BROWSER RUNTIMES</p>
+                        <h3>StepMania, in the browser.</h3>
+                        <p>Bringing an established C++ rhythm-game engine to the web with WebAssembly and WebGL.</p>
+                        <p class="project-detail">Browser-specific audio, input, and rendering backends, with a single-threaded game loop.</p>
+                        <ul class="tags" aria-label="Technologies"><li>C++</li><li>WebAssembly</li><li>Emscripten</li></ul>
+                        <div class="project-links">
+                            <a href="https://github.com/harrisong/stepmania-browser" target="_blank" rel="noopener noreferrer" aria-label="View StepMania browser port source">View source <span aria-hidden="true">↗</span></a>
+                            <a href="https://harrisong.github.io/stepmania-browser/" target="_blank" rel="noopener noreferrer" aria-label="Play StepMania in the browser">Play it <span aria-hidden="true">↗</span></a>
                         </div>
                     </div>
-                    <div class="binary-info">
-                        <p>Guess a number between <span id="currentMin">1</span> and <span id="currentMax">100</span></p>
-                        <p>Attempts: <span id="attempts">0</span></p>
-                        <p id="feedback"></p>
-                    </div>
-                </div>
-                <div class="game-controls">
-                    <input type="number" id="guessInput" placeholder="Enter your guess" min="1" max="100">
-                    <button onclick="makeGuess()">Make Guess</button>
-                    <button onclick="startNewGame()">New Game</button>
-                </div>
-            </div>
-        </div>
+                </article>
 
-        <div id="connect4" class="section">
-            <div class="game-container">
-                <h2>Connect 4</h2>
-                <div class="connect4-board" id="connect4Board">
-                    <!-- Board will be generated by JavaScript -->
-                </div>
-                <div class="game-controls">
-                    <button onclick="connect4Game.resetGame()">New Game</button>
-                    <p id="connect4Status">Player 1's turn (Red)</p>
-                </div>
-            </div>
-        </div>
-
-        <div id="minesweeper" class="section">
-            <div class="game-container">
-                <h2>Minesweeper</h2>
-                <div class="minesweeper-controls">
-                    <button onclick="newMinesweeperGame()">New Game</button>
-                    <select id="difficultySelect" onchange="changeDifficulty()">
-                        <option value="beginner">Beginner (9x9, 10 mines)</option>
-                        <option value="intermediate">Intermediate (16x16, 40 mines)</option>
-                        <option value="expert">Expert (16x30, 99 mines)</option>
-                    </select>
-                    <p>Mines Left: <span id="minesLeft">0</span></p>
-                    <p id="gameStatus">Click to start playing!</p>
-                </div>
-                <canvas id="minesweeperCanvas" width="288" height="288"></canvas>
-                <div class="minesweeper-instructions">
-                    <p><strong>How to Play:</strong></p>
-                    <p>• Left-click to reveal cells</p>
-                    <p>• Right-click to flag/unflag mines</p>
-                    <p>• Numbers show adjacent mines</p>
-                    <p>• Flag all mines to win!</p>
-                </div>
-            </div>
-        </div>
-
-        <div id="worldclock" class="section">
-            <div class="game-container">
-                <h2>World Clock</h2>
-                <div class="world-clock-container">
-                    <div class="analog-clock" id="seattleClock">
-                        <canvas id="seattleCanvas" width="300" height="300"></canvas>
-                        <h3>Seattle</h3>
-                        <p id="seattleDigitalTime"></p>
-                    </div>
-                    <div class="analog-clock" id="hongkongClock">
-                        <canvas id="hongkongCanvas" width="300" height="300"></canvas>
-                        <h3>Hong Kong</h3>
-                        <p id="hongkongDigitalTime"></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="clock" class="section">
-            <div class="game-container">
-                <h2>Word Clock</h2>
-                <div class="word-clock" id="wordClock">
-                    <!-- Clock grid will be generated by JavaScript -->
-                </div>
-                <div class="clock-info">
-                    <p id="digitalTime"></p>
-                </div>
-            </div>
-        </div>
-
-        <div id="qlocktwo" class="section">
-            <div class="game-container">
-                <h2>QLOCKTWO</h2>
-                <div class="qlocktwo-grid" id="qlocktwoGrid">
-                    <!-- Grid will be generated by JavaScript -->
-                </div>
-                <div class="clock-info">
-                    <p id="qlocktwoDigitalTime"></p>
-                </div>
-            </div>
-        </div>
-
-        <div id="earth" class="section">
-            <div class="game-container">
-                <h2>Earth Clock</h2>
-                <div class="earth-container">
-                    <canvas id="earthCanvas" width="600" height="600"></canvas>
-                    <div class="location-info">
-                        <div class="location" id="seattleInfo">
-                            <h3>Seattle</h3>
-                            <p id="seattleTime">Loading...</p>
-                        </div>
-                        <div class="location" id="hongkongInfo">
-                            <h3>Hong Kong</h3>
-                            <p id="hongkongTime">Loading...</p>
+                <article class="project-card" data-repository="handover-platform">
+                    <div class="project-visual visual-handover" aria-hidden="true">
+                        <div class="visual-label"><span class="visual-dot"></span> CONTINUITY OF CARE</div>
+                        <div class="handover-sheet">
+                            <div class="sheet-top"><span class="medical-cross">+</span><span>Shift handover</span><span class="sheet-check">✓</span></div>
+                            <div class="sheet-row"><span></span><i></i></div>
+                            <div class="sheet-row"><span></span><i></i></div>
+                            <div class="sheet-row"><span></span><i></i></div>
+                            <div class="sheet-bottom"><span>STRUCTURED DATA</span><b>FHIR R4 ↗</b></div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
+                    <div class="project-body">
+                        <p class="project-category">FULL-STACK / HEALTHCARE</p>
+                        <h3>A clearer clinical handover.</h3>
+                        <p>A nurse shift-handover platform that connects flexible clinical forms with structured patient records.</p>
+                        <p class="project-detail">Multi-tenant architecture, versioned templates, and Google Cloud Healthcare integration.</p>
+                        <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>React</li><li>Google Cloud</li></ul>
+                        <div class="project-links">
+                            <a href="https://github.com/harrisong/handover-platform" target="_blank" rel="noopener noreferrer" aria-label="View nurse handover platform source">View source <span aria-hidden="true">↗</span></a>
+                            <span class="project-note">Hackathon project</span>
+                        </div>
+                    </div>
+                </article>
 
-        <div id="pixelart" class="section">
-            <div class="game-container">
-                <h2>Pixel Art</h2>
-                <div class="pixelart-controls">
-                    <input type="file" id="imageUpload" accept="image/*">
-                    <button id="loadRandomBtn">Load Random Image</button>
-                    <label for="pixelSizeSlider">Pixel Size: <span id="pixelSizeValue">10</span></label>
-                    <input type="range" id="pixelSizeSlider" min="2" max="50" value="10">
-                    <button id="pixelateBtn">Pixelate Image</button>
-                </div>
-                <canvas id="pixelArtCanvas" width="600" height="400"></canvas>
-                <div class="pixelart-instructions">
-                    <p><strong>How to Use:</strong></p>
-                    <p>• Upload an image using the file input or click "Load Random Image" for a sample</p>
-                    <p>• Adjust the pixel size with the slider</p>
-                    <p>• Click "Pixelate Image" to apply the effect</p>
-                </div>
+                <article class="project-card" data-repository="VideoStreaming">
+                    <div class="project-visual visual-stream" aria-hidden="true">
+                        <div class="visual-label"><span class="visual-dot"></span> FROM REQUEST TO PLAYBACK</div>
+                        <div class="stream-diagram">
+                            <div class="stream-node"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m-5 5 5-5 5 5M5 15v5h14v-5" /></svg></div>
+                            <span class="stream-connector"></span>
+                            <div class="stream-node queue-node"><i></i><i></i><i></i></div>
+                            <span class="stream-connector"></span>
+                            <div class="stream-node play-node"><svg viewBox="0 0 24 24" fill="none"><path d="m9 5 10 7-10 7V5Z" /></svg></div>
+                        </div>
+                        <div class="stream-labels"><span>INGEST</span><span>PROCESS</span><span>STREAM</span></div>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-category">BACKEND / DATA PIPELINES</p>
+                        <h3>Behind the play button.</h3>
+                        <p>A video-streaming platform built around a Rust API, a React interface, and asynchronous processing.</p>
+                        <p class="project-detail">PostgreSQL-backed job queues, authentication, and containerized services.</p>
+                        <ul class="tags" aria-label="Technologies"><li>Rust</li><li>PostgreSQL</li><li>Docker</li></ul>
+                        <div class="project-links">
+                            <a href="https://github.com/harrisong/VideoStreaming" target="_blank" rel="noopener noreferrer" aria-label="View video-streaming platform source">View source <span aria-hidden="true">↗</span></a>
+                            <span class="project-note">VibeStream</span>
+                        </div>
+                    </div>
+                </article>
             </div>
-        </div>
-    </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="abstract-art.js"></script>
-    <script src="pong.js"></script>
-    <script src="maze.js"></script>
-    <script src="sudoku.js"></script>
-    <script src="trie.js"></script>
-    <script src="binary-search.js"></script>
-    <script src="connect4.js"></script>
-    <script src="clock.js"></script>
-    <script src="earth.js"></script>
-    <script src="minesweeper.js"></script>
-    <script src="worldclock.js"></script>
-    <script src="pixelart.js"></script>
-    <script src="qlocktwo.js"></script>
-    <script src="app.js"></script>
-</body>
-</html>
+            <div class="recent-heading">
+                <p class="eyebrow" id="recent-builds-label">RECENT BUILDS</p>
+                <p id="github-project-status" role="status">More from the workbench.</p>
+            </div>
+            <div class="recent-grid" id="github-projects" aria-labelledby="recent-builds-label" data-github-user="harrisong" data-feed-state="static">
+                <article class="recent-card" data-repository="crary-bear">
+                    <div class="recent-icon icon-after-dark" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" fill="none">
+                            <path d="M15 21 32 11l17 10v22L32 53 15 43V21Z"/>
+                            <path d="m15 21 17 10 17-10M32 31v22"/>
+                            <path class="icon-accent" d="m24 16 17 10v11"/>
+                            <path class="icon-star" d="M50 6v8m-4-4h8M9 47v8m-4-4h8"/>
+                        </svg>
+                    </div>
+                    <div class="recent-content">
+                        <p class="project-category">3D / LOCAL CO-OP</p>
+                        <h3>Crary Bear: After Dark</h3>
+                        <p data-project-description>A Three.js street brawler with local co-op, nine combat waves, and a boss encounter.</p>
+                        <p class="recent-detail">A testable combat simulation, GPU-skinned characters, and adaptive graphics.</p>
+                        <ul class="tags" aria-label="Technologies"><li>Three.js</li><li>WebGL</li><li>Web Audio</li></ul>
+                        <div class="project-links">
+                            <a href="https://github.com/harrisong/crary-bear" target="_blank" rel="noopener noreferrer" aria-label="View Crary Bear: After Dark source">View source <span aria-hidden="true">↗</span></a>
+                            <span class="project-note">Playable vertical slice</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="recent-card" data-repository="line-dog-game">
+                    <div class="recent-icon icon-together" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" fill="none">
+                            <path d="M32 19s-9-5-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 11-9 11Z"/>
+                            <path d="m9 45 7-8a5 5 0 0 1 8 0l7 8c4 6-3 10-7 7a7 7 0 0 0-8 0c-4 3-11-1-7-7Z"/>
+                            <ellipse cx="11" cy="30" rx="3" ry="5" transform="rotate(-20 11 30)"/>
+                            <ellipse cx="25" cy="29" rx="3" ry="5" transform="rotate(20 25 29)"/>
+                            <path class="icon-accent" d="m35 48 6-7a5 5 0 0 1 8 0l6 7c4 6-2 10-6 7a7 7 0 0 0-8 0c-4 3-10-1-6-7Z"/>
+                            <ellipse class="icon-accent" cx="39" cy="33" rx="3" ry="5" transform="rotate(-20 39 33)"/>
+                            <ellipse class="icon-accent" cx="53" cy="34" rx="3" ry="5" transform="rotate(20 53 34)"/>
+                        </svg>
+                    </div>
+                    <div class="recent-content">
+                        <p class="project-category">CANVAS / CO-OP PUZZLES</p>
+                        <h3>Better Together</h3>
+                        <p data-project-description>A two-player puppy puzzle game about helping your partner through three gardens.</p>
+                        <p class="recent-detail">A standalone puzzle engine, Canvas rendering, and simultaneous keyboard and touch input.</p>
+                        <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Canvas</li><li>Touch input</li></ul>
+                        <div class="project-links">
+                            <a href="https://github.com/harrisong/line-dog-game" target="_blank" rel="noopener noreferrer" aria-label="View Better Together source">View source <span aria-hidden="true">↗</span></a>
+                            <span class="project-note">Local two-player</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="feed-controls" id="github-project-controls" hidden>
+                <p class="feed-progress" id="github-project-progress"></p>
+                <button class="button feed-more" id="github-project-more" type="button" aria-controls="github-projects">Load more projects <span aria-hidden="true">↓</span></button>
+            </div>
+
+            <template id="github-project-template">
+                <article class="recent-card">
+                    <div class="recent-icon icon-after-dark" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" fill="none">
+                            <rect x="9" y="12" width="46" height="40" rx="5"/>
+                            <path d="M9 23h46m-39-6h1m5 0h1m1 13-7 7 7 7m16-14 7 7-7 7m-5-15-6 18"/>
+                        </svg>
+                    </div>
+                    <div class="recent-content">
+                        <p class="project-category">OPEN SOURCE / GITHUB</p>
+                        <h3></h3>
+                        <p data-project-description></p>
+                        <ul class="tags" aria-label="Technologies and topics"></ul>
+                        <div class="project-links">
+                            <a target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+                            <span class="project-note"></span>
+                        </div>
+                    </div>
+                </article>
+            </template>
+
+            <a class="playground-link" href="playground.html">
+                <span class="playground-icon" aria-hidden="true">{ }</span>
+                <span><strong>A little curiosity on the side.</strong><span> Algorithms, games, and visual experiments in the playground.</span></span>
+                <span class="playground-arrow" aria-hidden="true">↗</span>
+            </a>
+        </section>
+
+        <section class="about-section shell" id="about" aria-labelledby="about-title">
+            <div class="about-intro">
+                <p class="eyebrow">02 / THE ENGINEER BEHIND THE CODE</p>
+                <h2 id="about-title">Big-picture thinking.<br>Hands-on building.</h2>
+                <p>I’m drawn to the work beneath the surface: how services communicate, how data moves, and how systems hold up when things get complicated.</p>
+                <p>My focus is distributed systems and backend development. My curiosity takes me further — into browser runtimes, healthcare tools, and the occasional game.</p>
+            </div>
+            <dl class="principles">
+                <div><dt><span aria-hidden="true">01</span> Start with the system.</dt><dd>Think through the data model, boundaries, and trade-offs before adding complexity.</dd></div>
+                <div><dt><span aria-hidden="true">02</span> Care about the details.</dt><dd>Reliability and maintainability belong in the design, from the API to the deployment.</dd></div>
+                <div><dt><span aria-hidden="true">03</span> Stay curious. Keep building.</dt><dd>Follow an idea into a working implementation. Learn by making the pieces fit.</dd></div>
+            </dl>
+        </section>
+
+        <section class="contact-section shell" id="connect" aria-labelledby="contact-title">
+            <div class="contact-panel">
+                <div>
+                    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> OPEN TO WHAT’S NEXT</p>
+                    <h2 id="contact-title">Good engineering starts<br>with a conversation.</h2>
+                    <p>Building a team or working on an interesting problem?<br>I’d love to hear about it.</p>
+                </div>
+                <a class="button button-light" href="https://www.linkedin.com/in/cheuk-ming-ng-85958542/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+                <span class="contact-decoration" aria-hidden="true">✳</span>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer shell">
+        <p>© <span data-year>2026</span> Cheuk Ming Ng <span aria-hidden="true">/</span> Built with care. Kept simple.</p>
+        <div><a href="https://www.linkedin.com/in/cheuk-ming-ng-85958542/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/harrisong/personal-page" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+    </footer>
 </body>
 </html>

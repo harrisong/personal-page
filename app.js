@@ -2,35 +2,26 @@
 // MAIN APPLICATION LOGIC
 // ========================================
 
-// Toggle games dropdown menu
-function toggleGamesMenu() {
-    const dropdown = document.querySelector('.dropdown');
-    if (dropdown) {
-        dropdown.classList.toggle('show');
+// Keep experiments linkable, including browser back/forward navigation.
+function showSection(sectionId, updateHistory = true) {
+    let selected = document.getElementById(sectionId);
+    if (!selected || !selected.classList.contains('section')) {
+        selected = document.getElementById('maze');
     }
-}
 
-// Navigation between sections
-function showSection(sectionId, buttonElement = null) {
-    // Hide all sections
-    const sections = document.querySelectorAll('.section');
-    sections.forEach(section => section.classList.remove('active'));
-
-    // Remove active class from all buttons
-    const buttons = document.querySelectorAll('.nav-btn');
-    buttons.forEach(button => button.classList.remove('active'));
-
-    // Close any open dropdown menus
-    document.querySelectorAll('.dropdown').forEach(dropdown => {
-        dropdown.classList.remove('show');
+    document.querySelectorAll('.section').forEach(section => {
+        section.classList.toggle('active', section === selected);
     });
+    document.getElementById('experiment-select').value = selected.id;
+    document.title = `${selected.querySelector('h2').textContent} — Cheuk Ming Ng’s Playground`;
 
-    // Show selected section
-    document.getElementById(sectionId).classList.add('active');
+    if (selected.id !== 'pong') {
+        pongGame.isPlaying = false;
+        pongGame.keys = {};
+    }
 
-    // Add active class to clicked button
-    if (buttonElement) {
-        buttonElement.classList.add('active');
+    if (updateHistory && location.hash !== `#${selected.id}`) {
+        history.pushState(null, '', `#${selected.id}`);
     }
 }
 
@@ -119,6 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
     connect4Game.init();
     pixelArtGame.init();
 
-    // Set default section
-    showSection('about');
+    // A direct link opens its experiment; unknown fragments use the maze.
+    showSection(location.hash.slice(1), false);
+    window.addEventListener('hashchange', () => showSection(location.hash.slice(1), false));
 });
