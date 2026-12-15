@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
+  <title id="title">Incident Graph project illustration</title>
+  <desc id="description">Three connected system nodes with an amber incident marker.</desc>
+  <rect width="128" height="128" rx="30" fill="#183B3A"/>
+  <path d="M43 43 85 85M85 43 43 85M43 85H85" fill="none" stroke="#9BC6AB" stroke-width="6" stroke-linecap="round"/>
+  <rect x="24" y="24" width="32" height="32" rx="9" fill="#D6E5CF"/>
+  <rect x="72" y="72" width="32" height="32" rx="9" fill="#D6E5CF"/>
+  <rect x="24" y="72" width="32" height="32" rx="9" fill="#9BC6AB"/>
+  <circle cx="88" cy="40" r="18" fill="#EAB774"/>
+  <path d="M88 30V41" stroke="#183B3A" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="88" cy="49" r="2.5" fill="#183B3A"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
+  <title id="title">StepMania Browser project illustration</title>
+  <desc id="description">Four colorful directional arrows arranged like rhythm-game controls.</desc>
+  <rect width="128" height="128" rx="30" fill="#242540"/>
+  <path d="M64 16 45 35H55V48H73V35H83Z" fill="#B9AFF5"/>
+  <path d="M112 64 93 45V55H80V73H93V83Z" fill="#91E0C5"/>
+  <path d="M64 112 83 93H73V80H55V93H45Z" fill="#EAB774"/>
+  <path d="M16 64 35 83V73H48V55H35V45Z" fill="#EAA5B7"/>
+</svg>

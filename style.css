@@ -120,6 +120,9 @@ h2 { font-size: clamp(27px, 2.7vw, 36px); line-height: 1.25; letter-spacing: -1.
 .project-body { display: flex; flex-direction: column; flex: 1; padding: 25px 23px 0; }
 .project-category { font-family: var(--mono); font-size: 9px; letter-spacing: 1.25px; color: var(--accent); }
 h3 { margin-top: 10px; font-size: 19px; font-weight: 700; line-height: 1.4; letter-spacing: -.65px; }
+.project-title { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.project-title img { flex-shrink: 0; width: 40px; height: 40px; object-fit: contain; }
+.project-title h3 { min-width: 0; margin-top: 0; }
 .project-body > p:not(.project-category) { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.85; }
 .project-body > p.project-detail { font-size: 12px; color: #58655f; padding-top: 12px; border-top: 1px solid #e8e9e0; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; padding-block: 20px 25px; }
@@ -132,12 +135,17 @@ h3 { margin-top: 10px; font-size: 19px; font-weight: 700; line-height: 1.4; lett
 .project-links .project-launch:hover { background: var(--accent); color: #fffefa; }
 .project-note { font-size: 9px; color: var(--muted); }
 
-/* The reliability benchmark leads selected work with an evidence-first illustration. */
+/* Featured projects pair an original visual with their engineering story. */
 .project-feature { grid-column: 1 / -1; display: grid; grid-template-columns: .9fr 1.1fr; }
 .project-feature .project-visual { display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 335px; border-bottom: 0; border-right: 1px solid var(--line); }
 .project-feature .project-body { padding-top: 28px; }
 .project-feature h3 { font-size: 27px; }
 .project-feature .project-links { flex-wrap: wrap; }
+.visual-peerphotos { align-items: center; padding: 58px 24px 30px; background: #eeedf9; background-image: radial-gradient(#7771bc20 1px, transparent 1px); background-size: 18px 18px; color: #55538c; }
+.peerphotos-mark { flex-shrink: 0; width: 144px; height: 144px; }
+.peerphotos-platforms { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 16px; font: 10px var(--mono); }
+.peerphotos-platforms span { padding: 6px 12px; border: 1px solid #d4d1ee; border-radius: 6px; background: #f8f7ff; }
+.peerphotos-visual-note { margin-top: 15px; text-align: center; font-size: 11px; }
 .visual-incident { background-color: #183b3a; background-image: radial-gradient(#afc3b51c 1px, transparent 1px); background-size: 18px 18px; color: #c1d5c7; }
 .incident-topology { width: 100%; max-width: 460px; align-self: center; padding-inline: 16px; font-family: var(--mono); }
 .incident-visual-note { padding: 15px 18px 0; text-align: center; color: #c1d5c7; font-size: 11px; }
@@ -323,6 +331,10 @@ h3 { margin-top: 10px; font-size: 19px; font-weight: 700; line-height: 1.4; lett
     .project-card { display: flex; }
     .project-visual { height: 190px; min-height: 190px; border-right: 0; border-bottom: 1px solid var(--line); }
     .project-feature .project-visual { height: 250px; min-height: 250px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .visual-peerphotos { padding-block: 46px 18px; }
+    .peerphotos-mark { width: 108px; height: 108px; }
+    .peerphotos-platforms { margin-top: 10px; }
+    .peerphotos-visual-note { margin-top: 10px; font-size: 10px; }
     .incident-topology { margin-top: 20px; }
     .incident-visual-note { padding-top: 5px; font-size: 10px; }
     .tax-workflow { margin-top: 20px; }

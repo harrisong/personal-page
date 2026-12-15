@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f8f7f2">
     <title>Cheuk Ming Ng — Software Engineer</title>
-    <meta name="description" content="Software engineer focused on distributed systems, AI infrastructure, and reliable backend software. Explore Cheuk Ming Ng’s open-source incident benchmark and selected projects.">
+    <meta name="description" content="Software engineer focused on distributed systems, AI infrastructure, and local-first apps. Explore PeerPhotos, a browser PostgreSQL incident lab, and Cheuk Ming Ng’s selected projects.">
     <link rel="canonical" href="https://harrisonng.dev/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Cheuk Ming Ng — Software Engineer">
-    <meta property="og:description" content="Thoughtful systems. Useful software. Open-source work in distributed systems, AI investigation benchmarks, and reliable backend engineering.">
+    <meta property="og:description" content="Thoughtful systems. Useful software. PeerPhotos, evidence-grounded PostgreSQL investigations, local-first apps, and playable browser experiments.">
     <meta property="og:url" content="https://harrisonng.dev/">
     <meta property="og:image" content="https://harrisonng.dev/assets/social-preview.png">
     <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=20261213-cog-in-a-corp">
+    <link rel="stylesheet" href="style.css?v=20261215-project-highlights">
     <script src="js/site.js?v=20261213-projects" defer></script>
     <script type="application/ld+json">
     {
@@ -88,6 +88,31 @@
             </div>
 
             <div class="project-grid">
+                <article class="project-card project-feature" id="peer-photos" data-repository="peer-photos">
+                    <div class="project-visual visual-peerphotos" aria-hidden="true">
+                        <div class="visual-label"><span class="visual-dot"></span> LOCAL-FIRST → PEER-TO-PEER</div>
+                        <img class="peerphotos-mark" src="https://raw.githubusercontent.com/harrisong/peer-photos/main/assets/peerphotos-icon.svg" width="144" height="144" alt="" loading="lazy" decoding="async">
+                        <div class="peerphotos-platforms"><span>iOS</span><span>Android</span><span>Web</span></div>
+                        <p class="peerphotos-visual-note">Shared memories, stored on your devices.</p>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-category">LOCAL-FIRST / PEER-TO-PEER</p>
+                        <div class="project-title">
+                            <img src="https://raw.githubusercontent.com/harrisong/peer-photos/main/assets/peerphotos-icon.svg" width="40" height="40" alt="" loading="lazy" decoding="async">
+                            <h3>PeerPhotos.</h3>
+                        </div>
+                        <p>Encrypted, local-first photo and video sharing across iOS, Android, and web. Version 0.9.0 adds automatic on-device People groups, naming, and face search.</p>
+                        <p class="project-detail">Trystero peer discovery, GPS photo maps, and automatic foreground sync. Face matching works offline; names and face descriptors stay on your device. Keep member apps open to sync originals.</p>
+                        <ul class="tags" aria-label="Technologies"><li>Swift</li><li>Kotlin</li><li>TypeScript</li><li>WebRTC</li></ul>
+                        <div class="project-links">
+                            <a data-project-source href="https://github.com/harrisong/peer-photos" target="_blank" rel="noopener noreferrer" aria-label="View PeerPhotos source">View source <span aria-hidden="true">↗</span></a>
+                            <a class="project-launch" data-project-launch href="https://harrisong.github.io/peer-photos/" target="_blank" rel="noopener noreferrer" aria-label="Open PeerPhotos web app (opens in a new tab)">Open app <span aria-hidden="true">↗</span></a>
+                            <a href="https://github.com/harrisong/peer-photos/releases" target="_blank" rel="noopener noreferrer" aria-label="Download PeerPhotos Android development builds">Android builds <span aria-hidden="true">↗</span></a>
+                            <a href="https://github.com/harrisong/peer-photos/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Read the PeerPhotos changelog">What’s new <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
+
                 <article class="project-card project-feature" id="incident-graph" data-repository="incident-graph">
                     <div class="project-visual visual-incident" aria-hidden="true">
                         <div class="visual-label"><span class="visual-dot"></span> REPRODUCE → INVESTIGATE → VERIFY</div>
@@ -106,13 +131,17 @@
                     </div>
                     <div class="project-body">
                         <p class="project-category">AI INFRASTRUCTURE / DISTRIBUTED SYSTEMS</p>
-                        <h3>Incident Graph.</h3>
-                        <p>Can an AI investigator prove its diagnosis? An open-source benchmark for replication, durability, and recovery failures, with 12 reproducible fault and control scenarios.</p>
-                        <p class="project-detail">A deterministic Java lab, model-agnostic diagnostic tools, evidence scoring, and isolated recovery replay. Explore 85 recorded runs, including failures; published results are non-LLM baselines.</p>
-                        <ul class="tags" aria-label="Technologies"><li>Java</li><li>Python</li><li>OpenTelemetry</li><li>Docker</li></ul>
+                        <div class="project-title">
+                            <img src="assets/project-icons/incident-graph.svg" width="40" height="40" alt="" loading="lazy" decoding="async">
+                            <h3>Incident Graph.</h3>
+                        </div>
+                        <p>Can an AI investigator prove its diagnosis? Evidence-grounded investigations with real PostgreSQL replication, stale-backup experiments, and independently verified recovery.</p>
+                        <p class="project-detail">Run the new browser-only PostgreSQL/WebAssembly lab: 12 fault families, an interactive SQL and evidence workbench, and ordered recovery checks. SQL runs in real PostgreSQL engines; replication delivery and fault scheduling are local models. The Java suite and recorded baselines remain available.</p>
+                        <ul class="tags" aria-label="Technologies"><li>Python</li><li>Java</li><li>PostgreSQL</li><li>WebAssembly</li></ul>
                         <div class="project-links">
                             <a data-project-source href="https://github.com/harrisong/incident-graph" target="_blank" rel="noopener noreferrer" aria-label="View Incident Graph source">View source <span aria-hidden="true">↗</span></a>
-                            <a class="project-launch" data-project-launch href="https://harrisong.github.io/incident-graph/" target="_blank" rel="noopener noreferrer" aria-label="Explore Incident Graph benchmark results (opens in a new tab)">Explore results <span aria-hidden="true">↗</span></a>
+                            <a class="project-launch" data-project-launch href="https://harrisong.github.io/incident-graph/lab/" target="_blank" rel="noopener noreferrer" aria-label="Run the Incident Graph browser laboratory (opens in a new tab)">Run the lab <span aria-hidden="true">↗</span></a>
+                            <a href="https://harrisong.github.io/incident-graph/" target="_blank" rel="noopener noreferrer" aria-label="Explore Incident Graph benchmark results">Explore results <span aria-hidden="true">↗</span></a>
                         </div>
                     </div>
                 </article>
@@ -142,7 +171,10 @@
                     </div>
                     <div class="project-body">
                         <p class="project-category">LOCAL-FIRST / FINANCIAL SOFTWARE</p>
-                        <h3>OpenTax. Your equity, accounted for.</h3>
+                        <div class="project-title">
+                            <img src="https://raw.githubusercontent.com/harrisong/open-tax/main/public/icon.svg" width="40" height="40" alt="" loading="lazy" decoding="async">
+                            <h3>OpenTax. Your equity, accounted for.</h3>
+                        </div>
                         <p>An open-source tax workspace for tech workers that runs entirely in your browser. Import W-2 and brokerage files, reconcile RSU and ESPP cost basis, and preview 2025 federal forms.</p>
                         <p class="project-detail">No account or tax-data uploads. Encrypted backups, offline use, official IRS PDF previews, and human approval tied to an exact return revision. IRS submission remains a local simulation.</p>
                         <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>React</li><li>Node.js</li><li>pdf-lib</li></ul>
@@ -161,9 +193,12 @@
                     </div>
                     <div class="project-body">
                         <p class="project-category">3D / SYSTEMS-DRIVEN GAMEPLAY</p>
-                        <h3>Cog in a Corp.</h3>
-                        <p>A playable 3D workplace satire. Explore a Big Tech-inspired office, dodge manager patrols, navigate meetings, and save production before the timer runs out.</p>
-                        <p class="project-detail">Six optional quests, five playable roles, and a tested simulation of reputation, relationships, performance reviews, and stock price. Customizable characters and local saves.</p>
+                        <div class="project-title">
+                            <img src="assets/project-icons/cog-in-a-corp.svg" width="40" height="40" alt="" loading="lazy" decoding="async">
+                            <h3>Cog in a Corp.</h3>
+                        </div>
+                        <p>A playable 3D workplace satire with explorable office and work-from-home environments. Navigate meetings, dodge manager patrols, and save production before the timer runs out.</p>
+                        <p class="project-detail">Plan hybrid weeks and balance burnout, happiness, and team trust across shifts. Six optional quests, five playable roles, persistent career and work-life systems, and local saves.</p>
                         <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>Three.js</li><li>WebGL</li><li>Vite</li></ul>
                         <div class="project-links">
                             <a data-project-source href="https://github.com/harrisong/cog-in-a-corp" target="_blank" rel="noopener noreferrer" aria-label="View Cog in a Corp source">View source <span aria-hidden="true">↗</span></a>
@@ -181,7 +216,10 @@
                     </div>
                     <div class="project-body">
                         <p class="project-category">BROWSER RUNTIMES</p>
-                        <h3>StepMania, in the browser.</h3>
+                        <div class="project-title">
+                            <img src="assets/project-icons/stepmania-browser.svg" width="40" height="40" alt="" loading="lazy" decoding="async">
+                            <h3>StepMania, in the browser.</h3>
+                        </div>
                         <p>Bringing an established C++ rhythm-game engine to the web with WebAssembly and WebGL.</p>
                         <p class="project-detail">Browser-specific audio, input, and rendering backends, with a single-threaded game loop.</p>
                         <ul class="tags" aria-label="Technologies"><li>C++</li><li>WebAssembly</li><li>Emscripten</li></ul>
@@ -205,7 +243,10 @@
                     </div>
                     <div class="project-body">
                         <p class="project-category">FULL-STACK / HEALTHCARE</p>
-                        <h3>A clearer clinical handover.</h3>
+                        <div class="project-title">
+                            <img src="assets/project-icons/handover-platform.svg" width="40" height="40" alt="" loading="lazy" decoding="async">
+                            <h3>A clearer clinical handover.</h3>
+                        </div>
                         <p>A nurse shift-handover platform that connects flexible clinical forms with structured patient records.</p>
                         <p class="project-detail">Multi-tenant architecture, versioned templates, and Google Cloud Healthcare integration.</p>
                         <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>React</li><li>Google Cloud</li></ul>
@@ -255,7 +296,7 @@
                         <p class="project-category">3D / LOCAL CO-OP</p>
                         <h3>Crary Bear: After Dark</h3>
                         <p data-project-description>A Three.js street brawler with local co-op, nine combat waves, and a boss encounter.</p>
-                        <p class="recent-detail">A testable combat simulation, GPU-skinned characters, and adaptive graphics.</p>
+                        <p class="recent-detail">Seven fighters, five maps, and 28 character-specific secret techniques. Directional combos, guards, counters, and team shields work with keyboard, controller, and touch.</p>
                         <ul class="tags" aria-label="Technologies"><li>Three.js</li><li>WebGL</li><li>Web Audio</li></ul>
                         <div class="project-links">
                             <a data-project-source href="https://github.com/harrisong/crary-bear" target="_blank" rel="noopener noreferrer" aria-label="View Crary Bear: After Dark source">View source <span aria-hidden="true">↗</span></a>
@@ -330,7 +371,7 @@
                 <p class="eyebrow">02 / THE ENGINEER BEHIND THE CODE</p>
                 <h2 id="about-title">Big-picture thinking.<br>Hands-on building.</h2>
                 <p>I’m drawn to the work beneath the surface: how services communicate, how data moves, and how systems hold up when things get complicated.</p>
-                <p>My focus is distributed systems, production reliability, and AI infrastructure. I’m building benchmarks to test how agents investigate stateful-system failures, alongside explorations in browser runtimes, healthcare tools, and the occasional game.</p>
+                <p>My focus is distributed systems, production reliability, and AI infrastructure. I’m building benchmarks to test how agents investigate stateful-system failures, alongside local-first apps, browser runtimes, healthcare tools, and the occasional game.</p>
             </div>
             <dl class="principles">
                 <div><dt><span aria-hidden="true">01</span> Start with the system.</dt><dd>Think through the data model, boundaries, and trade-offs before adding complexity.</dd></div>
