@@ -23,12 +23,18 @@
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Cheuk Ming Ng",
+        "@type": "ProfilePage",
         "url": "https://harrisonng.dev/",
-        "jobTitle": "Software Engineer",
-        "sameAs": ["https://github.com/harrisong", "https://www.linkedin.com/in/cheuk-ming-ng-85958542/"],
-        "knowsAbout": ["Distributed systems", "AI infrastructure", "Production reliability", "Backend development", "Database design", "Cloud platforms"]
+        "name": "Cheuk Ming Ng — Software Engineer",
+        "mainEntity": {
+            "@type": "Person",
+            "@id": "https://harrisonng.dev/#person",
+            "name": "Cheuk Ming Ng",
+            "url": "https://harrisonng.dev/",
+            "jobTitle": "Software Engineer",
+            "sameAs": ["https://github.com/harrisong", "https://www.linkedin.com/in/cheuk-ming-ng-85958542/"],
+            "knowsAbout": ["Distributed systems", "AI infrastructure", "Production reliability", "Backend development", "Database design", "Cloud platforms"]
+        }
     }
     </script>
 </head>
@@ -110,6 +116,7 @@
                             <a class="project-launch" data-project-launch href="https://harrisong.github.io/peer-photos/" target="_blank" rel="noopener noreferrer" aria-label="Open PeerPhotos web app (opens in a new tab)">Open app <span aria-hidden="true">↗</span></a>
                             <a href="https://github.com/harrisong/peer-photos/releases" target="_blank" rel="noopener noreferrer" aria-label="Download PeerPhotos Android development builds">Android builds <span aria-hidden="true">↗</span></a>
                             <a href="https://github.com/harrisong/peer-photos/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" aria-label="Read the PeerPhotos changelog">What’s new <span aria-hidden="true">↗</span></a>
+                            <a href="https://harrisong.github.io/notes/posts/peerphotos-deep-dive/">How PeerPhotos sync works <span aria-hidden="true">↗</span></a>
                         </div>
                     </div>
                 </article>

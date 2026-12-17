@@ -1,0 +1,11 @@
+# Cheuk Ming Ng — Software Engineer
+
+> Engineering portfolio covering distributed systems, AI infrastructure, and local-first software.
+
+## Projects and writing
+
+- [Selected work](https://harrisonng.dev/#work): Project descriptions, source code, and demos, including PeerPhotos, Incident Graph, and OpenTax.
+- [Engineering notes](https://harrisong.github.io/notes/): Cheuk Ming Ng’s articles about system design and implementation trade-offs.
+- [Browser playground](https://harrisonng.dev/playground.html): Interactive algorithms, games, and the Keep It Running systems simulation.
+- [About the author](https://harrisonng.dev/#about): Engineering background and focus areas.
+- [GitHub profile](https://github.com/harrisong): Public repositories and source code.
