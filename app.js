@@ -17,6 +17,7 @@ function showSection(sectionId, updateHistory = true) {
     CanvasSurface.refreshAll();
     earthClock.setActive(selected.id === 'earth');
     extraGames.setActive(selected.id);
+    if (selected.id !== 'pop-the-lock') popTheLock.pause();
 
     if (selected.id !== 'pong') {
         pongGame.isPlaying = false;

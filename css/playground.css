@@ -14,6 +14,8 @@
 .playground-page .section { display: none; padding: 32px; border: 1px solid var(--line); border-radius: 12px; background: #fffefa; }
 .playground-page .section.active { display: block; }
 .playground-page .game-container { text-align: center; min-width: 0; }
+.playground-page #lockDial { width: min(100%, 290px); touch-action: manipulation; }
+#lockDial svg { display: block; width: 100%; height: auto; }
 .playground-page .game-container h2 { margin-bottom: 9px; color: var(--ink); font-size: 27px; letter-spacing: -.8px; }
 .playground-page .game-description { max-width: 620px; margin: 0 auto 25px; color: var(--muted); font-size: 13px; }
 .playground-page canvas { display: block; max-width: 100%; height: auto; margin: 23px auto; border: 0; border-radius: 6px; background: #f7f9f3; box-shadow: 0 0 0 1px #d5ded1; }
