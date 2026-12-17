@@ -19,7 +19,7 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261215-project-highlights">
-    <script src="js/site.js?v=20261213-projects" defer></script>
+    <script src="js/site.js?v=20261216-notes" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -108,8 +108,8 @@
                             <img src="https://raw.githubusercontent.com/harrisong/peer-photos/main/assets/peerphotos-icon.svg" width="40" height="40" alt="" loading="lazy" decoding="async">
                             <h3>PeerPhotos.</h3>
                         </div>
-                        <p>Encrypted, local-first photo and video sharing across iOS, Android, and web. Version 0.9.0 adds automatic on-device People groups, naming, and face search.</p>
-                        <p class="project-detail">Trystero peer discovery, GPS photo maps, and automatic foreground sync. Face matching works offline; names and face descriptors stay on your device. Keep member apps open to sync originals.</p>
+                        <p>Encrypted, local-first photo and video sharing across iOS, Android, and web. Browse phone photos without importing them, find People on-device, and create shared albums from nearby Places.</p>
+                        <p class="project-detail">Trystero/WebRTC discovery and automatic sync, with best-effort background windows scheduled by the OS. Names and face descriptors stay local; a peer holding each original must be online to share it.</p>
                         <ul class="tags" aria-label="Technologies"><li>Swift</li><li>Kotlin</li><li>TypeScript</li><li>WebRTC</li></ul>
                         <div class="project-links">
                             <a data-project-source href="https://github.com/harrisong/peer-photos" target="_blank" rel="noopener noreferrer" aria-label="View PeerPhotos source">View source <span aria-hidden="true">↗</span></a>
@@ -205,8 +205,8 @@
                             <img src="assets/project-icons/cog-in-a-corp.svg" width="40" height="40" alt="" loading="lazy" decoding="async">
                             <h3>Cog in a Corp.</h3>
                         </div>
-                        <p>A playable 3D workplace satire with explorable office and work-from-home environments. Navigate meetings, dodge manager patrols, and save production before the timer runs out.</p>
-                        <p class="project-detail">Plan hybrid weeks and balance burnout, happiness, and team trust across shifts. Six optional quests, five playable roles, persistent career and work-life systems, and local saves.</p>
+                        <p>A playable 3D workplace satire across office and work-from-home environments. Supervise a coding agent, review teammates’ PRs, and live with the production and relationship consequences.</p>
+                        <p class="project-detail">Morning standups, remembered favors and grievances, hybrid schedules, and a persistent career simulation. Take a break with Brew Bisect or the in-world Playground arcade.</p>
                         <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>Three.js</li><li>WebGL</li><li>Vite</li></ul>
                         <div class="project-links">
                             <a data-project-source href="https://github.com/harrisong/cog-in-a-corp" target="_blank" rel="noopener noreferrer" aria-label="View Cog in a Corp source">View source <span aria-hidden="true">↗</span></a>
@@ -296,6 +296,24 @@
                 <p id="github-project-status" role="status">More from the workbench.</p>
             </div>
             <div class="recent-grid" id="github-projects" aria-labelledby="recent-builds-label" data-github-user="harrisong" data-feed-state="static">
+                <article class="recent-card" data-repository="notes">
+                    <div class="recent-icon" aria-hidden="true">
+                        <img src="assets/project-icons/notes.svg" width="80" height="86" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <div class="recent-content">
+                        <p class="project-category">WRITING / SYSTEMS DESIGN</p>
+                        <h3>Engineering Notes</h3>
+                        <p data-project-description>Deep dives on distributed systems, local-first software, and the trade-offs behind the things I build.</p>
+                        <p class="recent-detail">Markdown to static HTML, with build-time diagrams and syntax highlighting. Start with the PeerPhotos sync deep dive; articles need no client-side JavaScript.</p>
+                        <ul class="tags" aria-label="Technologies"><li>Markdown</li><li>Node.js</li><li>Mermaid</li></ul>
+                        <div class="project-links">
+                            <a data-project-source href="https://github.com/harrisong/notes" target="_blank" rel="noopener noreferrer" aria-label="View Engineering Notes source">View source <span aria-hidden="true">↗</span></a>
+                            <a class="project-launch" data-project-launch href="https://harrisong.github.io/notes/" target="_blank" rel="noopener noreferrer" aria-label="Read Engineering Notes (opens in a new tab)">Read notes <span aria-hidden="true">↗</span></a>
+                            <span class="project-note">Engineering deep dives</span>
+                        </div>
+                    </div>
+                </article>
+
                 <article class="recent-card" data-repository="crary-bear">
                     <div class="recent-icon" aria-hidden="true">
                         <img src="assets/project-icons/crary-bear.svg" width="80" height="86" alt="" loading="lazy" decoding="async">

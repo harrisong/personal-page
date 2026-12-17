@@ -28,11 +28,16 @@ document.querySelectorAll('[data-year]').forEach(element => {
     const projectIcons = new Set([
         'threads-followers', 'ignition-clone', 'crary-bear', 'line-dog-game',
         'stepmania-songs-importer', 'learngo', 'tldr-whatsapp-photos-articles',
-        'connect-four', 'crispapple'
+        'connect-four', 'crispapple', 'notes'
     ]);
-    // Verified browser demos also work with repository metadata cached before deployment.
-    const playableProjects = new Set([
-        'stepmania-browser', 'crary-bear', 'line-dog-game', 'ignition-clone', 'connect-four'
+    // Verified sites also work with repository metadata cached before deployment.
+    const projectLaunchLabels = new Map([
+        ['stepmania-browser', 'Play now'],
+        ['crary-bear', 'Play now'],
+        ['line-dog-game', 'Play now'],
+        ['ignition-clone', 'Play now'],
+        ['connect-four', 'Play now'],
+        ['notes', 'Read notes']
     ]);
     const dateFormatter = new Intl.DateTimeFormat('en', {
         month: 'short', year: 'numeric', timeZone: 'UTC'
@@ -73,7 +78,7 @@ document.querySelectorAll('[data-year]').forEach(element => {
                 // Invalid homepage metadata can still fall back to a GitHub Pages demo.
             }
         }
-        if (repo.has_pages === true || playableProjects.has(repo.name.toLowerCase())) {
+        if (repo.has_pages === true || projectLaunchLabels.has(repo.name.toLowerCase())) {
             const site = `${user.toLowerCase()}.github.io`;
             const path = repo.name.toLowerCase() === site ? '' : `${encodeURIComponent(repo.name)}/`;
             return `https://${site}/${path}`;
@@ -103,10 +108,11 @@ document.querySelectorAll('[data-year]').forEach(element => {
         }
 
         // API content is always text; repository links use a fixed GitHub origin.
+        const descriptionElement = card.querySelector('[data-project-description]');
         const description = typeof repo.description === 'string' && repo.description.trim()
             ? repo.description.trim()
-            : 'Explore the source code and project documentation on GitHub.';
-        card.querySelector('[data-project-description]').textContent = description.length > 240
+            : descriptionElement.textContent.trim() || 'Explore the source code and project documentation on GitHub.';
+        descriptionElement.textContent = description.length > 240
             ? `${description.slice(0, 237).trimEnd()}…` : description;
         link.href = `https://github.com/${encodeURIComponent(user)}/${encodeURIComponent(repo.name)}`;
         link.setAttribute('aria-label', `View ${title.textContent} source`);
@@ -114,7 +120,7 @@ document.querySelectorAll('[data-year]').forEach(element => {
         const launchUrl = projectLaunchUrl(repo);
         if (launchUrl) {
             const launch = card.querySelector('[data-project-launch]') || document.createElement('a');
-            const label = playableProjects.has(repo.name.toLowerCase()) ? 'Play now' : 'Launch project';
+            const label = projectLaunchLabels.get(repo.name.toLowerCase()) || 'Launch project';
             launch.dataset.projectLaunch = '';
             launch.className = 'project-launch';
             launch.href = launchUrl;

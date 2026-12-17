@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="86" viewBox="0 0 80 86" role="img" aria-labelledby="title description">
+  <title id="title">Engineering Notes</title>
+  <desc id="description">A teal notebook with a terracotta bookmark, a small systems diagram, and a golden pencil.</desc>
+  <rect width="80" height="86" rx="7" fill="#EEF0DF"/>
+  <rect x="20" y="19" width="44" height="55" rx="6" fill="#D6DFCA"/>
+  <rect x="16" y="14" width="44" height="56" rx="6" fill="#183B3A"/>
+  <path d="M25 19H52A3 3 0 0 1 55 22V62A3 3 0 0 1 52 65H25Z" fill="#FFFEFA"/>
+  <path d="M22 20V64" stroke="#689F7D" stroke-width="2" stroke-linecap="round"/>
+  <path d="M44 19H51V30L47.5 27L44 30Z" fill="#AD4B2A"/>
+  <path d="M31 33H47M31 39H42" stroke="#87A18E" stroke-width="2" stroke-linecap="round"/>
+  <path d="M33 53 46 48M33 53 46 58" fill="none" stroke="#87A18E" stroke-width="1.5"/>
+  <g fill="#38775F"><circle cx="33" cy="53" r="3"/><circle cx="46" cy="48" r="2.5"/><circle cx="46" cy="58" r="2.5"/></g>
+  <g transform="rotate(33 60 53)">
+    <path d="M56 39Q56 36 59 36H61Q64 36 64 39V43H56Z" fill="#AD4B2A"/>
+    <path d="M56 43H64V64H56Z" fill="#EAB774"/>
+    <path d="M60 44V63" stroke="#FFDEAA" stroke-width="2"/>
+    <path d="M56 64H64L60 73Z" fill="#E4CCA6"/>
+    <path d="M58.5 69.5H61.5L60 73Z" fill="#183B3A"/>
+  </g>
+  <path d="M68 17V23M65 20H71" stroke="#689F7D" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
