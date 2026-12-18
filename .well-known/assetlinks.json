@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.peerphotos",
+      "sha256_cert_fingerprints": ["76:FD:72:2E:5E:7A:71:16:E1:BF:70:C3:2C:BD:54:F1:CA:19:F9:E1:B5:C8:1F:F2:C1:55:02:BC:76:62:A2:21"]
+    }
+  }
+]
