@@ -67,6 +67,7 @@ document.querySelectorAll('[data-year]').forEach(element => {
     }
 
     function projectLaunchUrl(repo) {
+        if (repo.name.toLowerCase() === 'notes') return 'https://notes.harrisonng.dev/';
         if (typeof repo.homepage === 'string' && repo.homepage.trim()) {
             try {
                 const url = new URL(repo.homepage);
