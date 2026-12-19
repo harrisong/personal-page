@@ -130,6 +130,10 @@ h3 { margin-top: 10px; font-size: 19px; font-weight: 700; line-height: 1.4; lett
 .project-links { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; margin-top: auto; border-top: 1px solid var(--line); }
 .project-links a { display: inline-flex; gap: 12px; align-items: center; min-height: 44px; font-size: 12px; font-weight: 700; }
 .project-links a:hover { color: var(--accent); }
+.project-resources { font-size: 13px; }
+.project-resources summary { width: fit-content; padding: 10px 0; cursor: pointer; }
+.project-resources ul { display: grid; gap: 8px; margin: 0 0 12px; padding-left: 20px; }
+.project-resources a { text-decoration: underline; text-underline-offset: 3px; }
 .project-links a span { font-size: 15px; }
 .project-links .project-launch { min-height: 38px; gap: 8px; padding: 0 12px; border-radius: 5px; background: var(--ink); color: #fffefa; white-space: nowrap; }
 .project-links .project-launch:hover { background: var(--accent); color: #fffefa; }
