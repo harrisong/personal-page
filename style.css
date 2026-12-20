@@ -17,6 +17,39 @@
 }
 
 * { box-sizing: border-box; }
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --paper: #101b1a;
+        --card: #162423;
+        --ink: #e7eae2;
+        --muted: #9aa9a3;
+        --line: #26403d;
+        --accent: #e4875f;
+        --teal: #7dc3b4;
+    }
+    body ::selection { background: #7a4a2c; color: var(--ink); }
+    body .project-card, body .recent-card, body .contact-panel { background: var(--card); color: var(--ink); }
+    body .project-body > p.project-detail, body .recent-content > p.recent-detail, body .tags li { color: var(--muted); border-color: var(--line); }
+    body .tags li, body .feed-more:hover, body .feed-refresh:hover, body .playground-link:hover { background: var(--card); }
+    body .skip-link, body .button-light, body .project-links .project-launch, body .project-links .project-launch:hover { color: var(--paper); }
+    body .button-primary:hover { background: var(--teal); }
+    body .visual-cog .visual-label { background: var(--card); color: var(--ink); }
+    body.playground-page select, body.playground-page input:not([type='range']) { background: var(--card); }
+
+    /* Game boards use fixed artwork and light control surfaces. */
+    .playground-page .section {
+        color-scheme: light;
+        --ink: #183b3a;
+        --paper: #f8f7f2;
+        --muted: #606c68;
+        --teal: #1f5753;
+        --accent: #ad4b2a;
+        --card: #fffefa;
+        color: var(--ink);
+    }
+}
 html { scroll-behavior: smooth; scroll-padding-top: 32px; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Manrope', sans-serif; font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, figure, dl, dd { margin: 0; }
