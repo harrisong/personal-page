@@ -12,10 +12,10 @@ let qlocktwo = {
         'HALFBTENFTO',
         'PASTERUNINE',
         'ONESIXTHREE',
-        'TWOEIGHTFOU',
-        'ELEVENFIVE',
-        'TWELVEONESIXTEEN',
-        'THREETWOFIVE'
+        'TWOEIGHTFOB',
+        'ELEVENFIVEX',
+        'TWELVEFOURS',
+        'SEVENTWOFIX'
     ],
     gridWidth: 11,
     gridHeight: 10,

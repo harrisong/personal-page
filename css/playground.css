@@ -65,7 +65,7 @@
 .clock-row, .qlocktwo-row { display: flex; justify-content: center; gap: 4px; width: 100%; }
 .clock-cell, .qlocktwo-cell { display: grid; place-items: center; aspect-ratio: 1 / 1.2; border: 1px solid #dde3d6; border-radius: 4px; background: #f0f3eb; color: #6c7764; font-family: var(--mono); font-size: clamp(10px, 2.4vw, 22px); font-weight: 600; }
 .clock-cell { flex: 0 0 calc((100% - 44px) / 12); }
-.qlocktwo-cell { flex: 0 0 calc((100% - 56px) / 15); }
+.qlocktwo-row { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); }
 .clock-cell.active, .qlocktwo-cell.active { background: var(--ink); color: #fffefa; border-color: var(--ink); }
 .clock-info { color: var(--ink); font-family: var(--mono); font-size: 13px; }
 .world-clock-container { display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 45px; }
@@ -218,7 +218,6 @@
     .connect4-board { gap: 5px; padding: 10px; }
     .clock-row, .qlocktwo-row { gap: 2px; }
     .clock-cell { flex-basis: calc((100% - 22px) / 12); }
-    .qlocktwo-cell { flex-basis: calc((100% - 28px) / 15); }
     .clock-cell, .qlocktwo-cell { border-radius: 2px; }
 }
 
