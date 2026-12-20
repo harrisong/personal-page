@@ -96,6 +96,27 @@
             </div>
 
             <div class="project-grid">
+                <article class="project-card project-feature" id="distributed-inference-platform" data-repository="distributed-inference-platform">
+                    <div class="project-visual visual-incident" aria-hidden="true">
+                        <div class="visual-label"><span class="visual-dot"></span> INFERENCE ROUTING</div>
+                        <svg viewBox="0 0 320 130" width="100%" height="130" fill="none">
+                            <g stroke="currentColor"><rect x="16" y="43" width="96" height="44" rx="8"/><path d="M112 65h44V30h48m-48 35v35h48"/><rect x="204" y="8" width="100" height="44" rx="8"/><rect x="204" y="78" width="100" height="44" rx="8"/></g>
+                            <g fill="currentColor" text-anchor="middle" font-size="14"><text x="64" y="70">Gateway</text><text x="254" y="35">Worker A</text><text x="254" y="105">Worker B</text></g>
+                        </svg>
+                    </div>
+                    <div class="project-body">
+                        <p class="project-category">AI INFRASTRUCTURE / DISTRIBUTED SYSTEMS</p>
+                        <div class="project-title"><h3>Distributed Inference Platform.</h3></div>
+                        <p data-project-description>A Go gateway routes streaming chat requests to healthy vLLM workers, bounds queue growth under load, and lets active requests finish during a drain.</p>
+                        <p class="project-detail">What happens between a worker dying and the gateway noticing? In a two-worker mock experiment, requests failed during the four-second detection window. After exclusion, all eight probes reached the survivor. Explore the recorded failure traces and compare three schedulers under the same workload.</p>
+                        <ul class="tags" aria-label="Technologies"><li>Go</li><li>vLLM</li><li>Prometheus</li><li>Grafana</li></ul>
+                        <div class="project-links">
+                            <a data-project-source href="https://github.com/harrisong/distributed-inference-platform" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+                            <a href="https://github.com/harrisong/distributed-inference-platform/blob/main/docs/section9-experiments.md" target="_blank" rel="noopener noreferrer">Read the experiments <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                </article>
+
                 <article class="project-card project-feature" id="peer-photos" data-repository="peer-photos">
                     <div class="project-visual visual-peerphotos" aria-hidden="true">
                         <div class="visual-label"><span class="visual-dot"></span> LOCAL-FIRST → PEER-TO-PEER</div>
@@ -240,20 +261,6 @@
                         <div class="project-links">
                             <a data-project-source href="https://github.com/harrisong/stepmania-browser" target="_blank" rel="noopener noreferrer" aria-label="View StepMania browser port source">View source <span aria-hidden="true">↗</span></a>
                             <a class="project-launch" data-project-launch href="https://harrisong.github.io/stepmania-browser/" target="_blank" rel="noopener noreferrer" aria-label="Play StepMania in the browser (opens in a new tab)">Play now <span aria-hidden="true">↗</span></a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card" id="distributed-inference-platform" data-repository="distributed-inference-platform">
-                    <div class="project-body">
-                        <p class="project-category">AI INFRASTRUCTURE / DISTRIBUTED SYSTEMS</p>
-                        <div class="project-title"><h3>Distributed Inference Platform.</h3></div>
-                        <p data-project-description>A Go gateway routes streaming chat requests to healthy vLLM workers, bounds queue growth under load, and lets active requests finish during a drain.</p>
-                        <p class="project-detail">What happens between a worker dying and the gateway noticing? In a two-worker mock experiment, requests failed during the four-second detection window. After exclusion, all eight probes reached the survivor. Explore the recorded failure traces and compare three schedulers under the same workload.</p>
-                        <ul class="tags" aria-label="Technologies"><li>Go</li><li>vLLM</li><li>Prometheus</li><li>Grafana</li></ul>
-                        <div class="project-links">
-                            <a data-project-source href="https://github.com/harrisong/distributed-inference-platform" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
-                            <a href="https://github.com/harrisong/distributed-inference-platform/blob/main/docs/section9-experiments.md" target="_blank" rel="noopener noreferrer">Read the experiments <span aria-hidden="true">↗</span></a>
                         </div>
                     </div>
                 </article>
