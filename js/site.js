@@ -130,7 +130,7 @@ document.querySelectorAll('[data-year]').forEach(element => {
             launch.textContent = `${label} `;
             launch.setAttribute('aria-label', `${label}: ${title.textContent} (opens in a new tab)`);
             const arrow = document.createElement('span');
-            arrow.textContent = '↗';
+            arrow.textContent = '↗\uFE0E';
             arrow.setAttribute('aria-hidden', 'true');
             launch.append(arrow);
             link.after(launch);
